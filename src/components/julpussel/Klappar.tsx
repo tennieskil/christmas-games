@@ -79,7 +79,7 @@ export default function Klappar(check: CheckProps) {
                         </button>
                     ))}
                 </div>
-                <div className="grid gap-1" style={{ gridTemplateColumns: "4.5rem repeat(5, minmax(0, 1fr))" }}>
+                <div className="grid gap-1" style={{ gridTemplateColumns: "5.25rem repeat(5, minmax(0, 1fr))" }}>
                     <span />
                     {table.cols.map((c) => (
                         <span key={c.name} className="text-center text-xs font-bold leading-tight self-end">
