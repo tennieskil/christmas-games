@@ -1,0 +1,63 @@
+import { paketPresents } from "@/data/julpussel";
+import { FeedbackSymbols } from "./Kodlas";
+
+const tile = "w-11 h-11 rounded-lg flex items-center justify-center text-xl font-bold";
+
+function PaketRules() {
+    return (
+        <>
+            <p>Det ligger <b>{paketPresents.length} paket</b> gömda under snön. Hitta alla!</p>
+            <p>En siffra visar hur många paket som gömmer sig i de 8 rutorna runt den, även snett. Under en siffra ligger aldrig något paket.</p>
+            <div className="flex items-center gap-3">
+                <div className="flex gap-1 shrink-0">
+                    <span className={`${tile} bg-sky-200`}>🎁</span>
+                    <span className={`${tile} bg-white text-gray-900`}>1</span>
+                    <span className={`${tile} bg-sky-200 text-gray-500`}>✕</span>
+                </div>
+                <p className="text-sm">Exempel: ettan har redan sitt paket, så den andra rutan är tom.</p>
+            </div>
+            <p><b>Tryck på en snöruta</b> för att markera: en gång = 🎁, två gånger = ✕ (inget paket), tre gånger = tom igen.</p>
+            <p>Era två mobiler visar olika siffror! <b>?</b> betyder att den andra mobilen har siffran. Säg rutans namn, till exempel ”B3 är en tvåa”.</p>
+        </>
+    );
+}
+
+function KodRules() {
+    return (
+        <>
+            <p>Koden till Tomtens verkstad har <b>4 olika siffror</b>, alla mellan 1 och 8. Nissarna har redan gissat några gånger. Använd deras gissningar för att lista ut koden.</p>
+            <ul className="space-y-2">
+                <li className="flex items-center gap-2"><FeedbackSymbols right={1} misplaced={0} wrong={0} /> rätt siffra på rätt plats</li>
+                <li className="flex items-center gap-2"><FeedbackSymbols right={0} misplaced={1} wrong={0} /> siffran finns i koden, men på en annan plats</li>
+                <li className="flex items-center gap-2"><FeedbackSymbols right={0} misplaced={0} wrong={1} /> siffran finns inte i koden</li>
+            </ul>
+            <p>Symbolerna är sorterade. De visar alltså <b>inte</b> vilken siffra de hör till.</p>
+            <div className="text-sm space-y-1">
+                <p>Exempel: är koden 1234 så får gissningen 1356</p>
+                <FeedbackSymbols right={1} misplaced={1} wrong={2} />
+                <p>Ettan är på rätt plats, trean på fel plats, och 5 och 6 finns inte med.</p>
+            </div>
+            <p>Era två mobiler visar olika gissningar. Läs upp dem för varandra!</p>
+        </>
+    );
+}
+
+function KlappRules() {
+    return (
+        <>
+            <p>Fem nissar fick <b>varsin klapp</b> och öppnade dem <b>en i taget</b>. Lista ut vem som fick vad, och i vilken ordning de öppnade.</p>
+            <p>Tryck på en ruta i tabellen: en gång = ✕ (stämmer inte), två gånger = ✓ (stämmer), tre gånger = tom igen. En bock kryssar resten av raden och kolumnen åt er.</p>
+            <p className="text-sm">Exempel: om Snurre inte öppnade först sätter ni ett ✕ på Snurres rad under 1:a.</p>
+            <p><b>Precis före</b> betyder direkt före, utan någon emellan. <b>Någon gång före</b> kan vara långt före.</p>
+            <p>Era två mobiler visar olika ledtrådar. Läs upp dem för varandra!</p>
+        </>
+    );
+}
+
+export default function Rules({ gameId }: { gameId: number }) {
+    return (
+        <div className="space-y-3 text-left">
+            {gameId === 1 ? <PaketRules /> : gameId === 2 ? <KodRules /> : <KlappRules />}
+        </div>
+    );
+}
