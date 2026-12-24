@@ -2,6 +2,7 @@
 
 :root {
   --background: #fdfdfd;
+  --background-edge: #d0e0d0;
   --foreground: #1c2e1c;
   --xmas-red: #c41e3a;
   --xmas-green: #2d5a27;
@@ -20,13 +21,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0d1a0d;
+    --background-edge: #1f3a1f;
     --foreground: #e8f5e9;
     --glass: rgba(20, 30, 20, 0.8);
   }
 }
 
 body {
-  background: radial-gradient(circle at 50% 50%, var(--background), #d0e0d0);
+  background: radial-gradient(circle at 50% 50%, var(--background), var(--background-edge));
   color: var(--foreground);
   font-family: 'Outfit', 'Inter', sans-serif;
   min-height: 100vh;

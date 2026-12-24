@@ -3,7 +3,15 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { julpusselGames } from "@/data/julpussel";
+import { eveningStandings } from "@/lib/evening";
+import { HETA_KLAPPEN_ID, TRE_RUNDOR_ID } from "@/lib/party";
 import { gameResults, overallStandings } from "@/lib/standings";
+
+const eveningGames = [
+    ...julpusselGames.map(({ dbId, title, emoji }) => ({ dbId, title, emoji })),
+    { dbId: TRE_RUNDOR_ID, title: "Tre rundor", emoji: "🎭" },
+    { dbId: HETA_KLAPPEN_ID, title: "Heta klappen", emoji: "💥" },
+];
 
 interface Completion {
     team_name: string;
@@ -74,13 +82,60 @@ export default function LeaderboardPage() {
 
     if (isLoading) return <div className="p-20 text-center">Laddar Leaderboard...</div>;
 
-    const standings = overallStandings(completions, julpusselGames.map(game => game.dbId));
+    const puzzleIds = julpusselGames.map(game => game.dbId);
+    const standings = overallStandings(completions, puzzleIds);
+    const evening = eveningStandings(completions, puzzleIds);
 
     return (
         <div className="max-w-6xl mx-auto p-4 md:p-8">
             <h1 className="text-5xl font-black mb-12 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Värdpanel: Spelstatus
             </h1>
+
+            <section className="mb-20">
+                <h2 className="text-3xl font-black mb-8 flex items-center gap-3">
+                    👑 Kvällens ställning
+                </h2>
+                <div className="glass-card overflow-hidden">
+                    <table className="w-full text-left text-lg md:text-3xl">
+                        <thead className="bg-primary/5 text-primary uppercase text-xs md:text-base font-bold">
+                            <tr>
+                                <th className="p-3 md:p-5">Plats</th>
+                                <th className="p-3 md:p-5">Lag</th>
+                                {eveningGames.map(game => (
+                                    <th key={game.dbId} title={game.title} className="hidden md:table-cell p-5 text-center text-2xl">{game.emoji}</th>
+                                ))}
+                                <th className="p-3 md:p-5 text-right">Poäng</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-primary/10">
+                            {evening.map(team => (
+                                <tr key={team.teamName}>
+                                    <td className="p-3 md:p-5 font-bold">{["🥇", "🥈", "🥉"][team.rank - 1] ?? `#${team.rank}`}</td>
+                                    <td className="p-3 md:p-5 font-bold break-words">{team.teamName}</td>
+                                    {eveningGames.map(game => (
+                                        <td key={game.dbId} className="hidden md:table-cell p-5 text-center">{team.points[game.dbId] ?? "–"}</td>
+                                    ))}
+                                    <td className="p-3 md:p-5 font-black text-right">{team.total}</td>
+                                </tr>
+                            ))}
+                            {evening.length === 0 && (
+                                <tr>
+                                    <td colSpan={eveningGames.length + 3} className="p-8 text-center text-gray-400 italic">
+                                        Väntar på första laget...
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="mt-3 text-center">
+                    {eveningGames.map(game => `${game.emoji} ${game.title}`).join(" · ")}
+                </p>
+                <p className="mt-1 text-center">
+                    Varje spel ger 5, 3 och 2 poäng till de tre bästa och 1 poäng till övriga. I Tre rundor och Heta klappen räknas den senast sparade omgången.
+                </p>
+            </section>
 
             <section className="mb-20">
                 <h2 className="text-3xl font-black mb-8 flex items-center gap-3">

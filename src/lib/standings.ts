@@ -5,7 +5,7 @@ export interface PuzzleCompletion {
     duration_seconds?: number;
 }
 
-const teamKey = (name: string) => name.trim().toLocaleLowerCase("sv");
+export const teamKey = (name: string) => name.trim().toLocaleLowerCase("sv");
 
 /** Each team's first completion of one game, fastest first. */
 export function gameResults(completions: PuzzleCompletion[], puzzleId: number) {
