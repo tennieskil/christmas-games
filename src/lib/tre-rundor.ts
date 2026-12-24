@@ -1,7 +1,7 @@
 import { shuffle } from "@/lib/party";
 
 export const WORD_COUNT = 30;
-export const TURN_SECONDS = 45;
+export const TURN_SECONDS = 30;
 
 export interface TreRundorState {
     phase: "setup" | "ready" | "turn" | "review" | "done";
