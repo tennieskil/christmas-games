@@ -5,12 +5,12 @@ import Link from "next/link";
 import { julpusselGames } from "@/data/julpussel";
 import { useIsClient, useStoredState } from "@/hooks/useStoredState";
 import Rules from "@/components/julpussel/Rules";
-import { PaketSecondHalf } from "@/components/julpussel/Paketjakten";
+import { SladfardMap } from "@/components/julpussel/Sladfard";
 import { KodHalf } from "@/components/julpussel/Kodlas";
 import { KlappHalf } from "@/components/julpussel/Klappar";
 
 const halves = [
-    <PaketSecondHalf key={1} />,
+    <SladfardMap key={1} />,
     <KodHalf key={2} phone="second" />,
     <KlappHalf key={3} phone="second" />,
 ];
@@ -76,7 +76,7 @@ function Helper() {
             </header>
 
             <section className="kort p-3 space-y-3">
-                <h2 className="font-sans font-bold">Er halva av pusslet. Svaret skrivs in på huvudmobilen.</h2>
+                <h2 className="font-sans font-bold">{game.id === 1 ? "Er karta. Släden styrs från huvudmobilen." : "Er halva av pusslet. Svaret skrivs in på huvudmobilen."}</h2>
                 {halves[game.id - 1]}
             </section>
 

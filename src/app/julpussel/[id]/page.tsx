@@ -9,12 +9,12 @@ import { useGameState } from "@/hooks/useGameState";
 import { JULPUSSEL_PREFIX, useStoredState } from "@/hooks/useStoredState";
 import { supabase } from "@/lib/supabase";
 import Rules from "@/components/julpussel/Rules";
-import Paketjakten from "@/components/julpussel/Paketjakten";
+import Sladfard from "@/components/julpussel/Sladfard";
 import Kodlas from "@/components/julpussel/Kodlas";
 import Klappar from "@/components/julpussel/Klappar";
 
-const LOCKOUT_SECONDS = 30;
-const boards = [Paketjakten, Kodlas, Klappar];
+const boards = [Sladfard, Kodlas, Klappar];
+const lockoutSeconds = [5, 30, 30];
 
 interface Progress {
     startedAt: number;
@@ -94,7 +94,7 @@ function resetPhone() {
 }
 
 function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: string; onSolved: () => void }) {
-    const [progress, setProgress] = useStoredState<Progress | null>(`progress_${game.id}`, null);
+    const [progress, setProgress] = useStoredState<Progress | null>(`progress_${game.dbId}`, null);
     const [now, setNow] = useState(() => Date.now());
     const [isSending, setIsSending] = useState(false);
     const Board = boards[game.id - 1];
@@ -141,7 +141,7 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
         const answeredAt = Date.now();
         setNow(answeredAt);
         if (!correct) {
-            setProgress({ ...progress, lockedUntil: answeredAt + LOCKOUT_SECONDS * 1000 });
+            setProgress({ ...progress, lockedUntil: answeredAt + lockoutSeconds[game.id - 1] * 1000 });
             return;
         }
         const finished: Progress = {
@@ -227,7 +227,7 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
             {result && (
                 <section className="julkort p-6 text-center space-y-5">
                     <p className="text-6xl">🏆</p>
-                    <h2 className="text-3xl font-bold">{isLast ? "Ni har löst alla tre!" : "Rätt svar!"}</h2>
+                    <h2 className="text-3xl font-bold">{isLast ? "Ni har löst alla tre!" : "Bra jobbat!"}</h2>
                     <p className="text-5xl font-mono font-black">{formatTime(result.seconds)}</p>
                     {result.isSaved ? (
                         <p>Tiden är sparad på topplistan.</p>

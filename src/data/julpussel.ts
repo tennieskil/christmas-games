@@ -1,9 +1,10 @@
-// SPOILERS: this file contains the solutions to all three Julpussel games.
+// SPOILERS: this file contains the solutions to Tomtens kodlås and Vem fick vilken klapp?.
+// The maps for Tomtens slädfärd are in sladfard.ts.
 // `node scripts/verify-julpussel.mjs` proves that each has exactly one solution.
 
 export interface JulpusselGame {
     id: number;
-    /** puzzle_id in puzzle_completions. Matchsticks use 1-5. */
+    /** puzzle_id in puzzle_completions. Matchsticks use 1-5, and 101 was Paketjakten. */
     dbId: number;
     title: string;
     emoji: string;
@@ -12,7 +13,7 @@ export interface JulpusselGame {
 }
 
 export const julpusselGames: JulpusselGame[] = [
-    { id: 1, dbId: 101, title: "Paketjakten", emoji: "🎁", startCode: "VANTE" },
+    { id: 1, dbId: 104, title: "Tomtens slädfärd", emoji: "🛷", startCode: "SKARE" },
     { id: 2, dbId: 102, title: "Tomtens kodlås", emoji: "🔐", startCode: "LYKTA" },
     { id: 3, dbId: 103, title: "Vem fick vilken klapp?", emoji: "🎀", startCode: "KVIST" },
 ];
@@ -24,7 +25,7 @@ export function getHalf<T>(items: T[], phone: Phone): T[] {
     return items.filter((_, i) => i % 2 === (phone === "main" ? 0 : 1));
 }
 
-// 1. Paketjakten: * = present, # = number square, . = empty snow
+// Paketjakten, no longer in the sequence: * = present, # = number square, . = empty snow
 const paketRows = [
     ".#.##.",
     "#*.*#.",

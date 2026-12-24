@@ -34,7 +34,7 @@ export default function Home() {
         <Stuga
           paint="red"
           title="Julpussel"
-          description="Tre logiska pussel för lag om 3–4 personer. Varje lag har två mobiler, med halva ledtrådarna på varje."
+          description="Tre samarbetspussel för lag om 3–4 personer. Varje lag har två mobiler som visar olika saker."
           doors={[
             { href: "/julpussel/1", label: "Huvudmobil" },
             { href: "/julpussel/medhjalpare", label: "Medhjälpar­mobil" },
