@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { julpusselGames } from "@/data/julpussel";
 import { eveningStandings } from "@/lib/evening";
-import { HETA_KLAPPEN_ID, TRE_RUNDOR_ID } from "@/lib/party";
+import { HETA_KLAPPEN_ID, TOMTESKALAN_ID, TRE_RUNDOR_ID } from "@/lib/party";
 import { gameResults, overallStandings } from "@/lib/standings";
 
 const eveningGames = [
     ...julpusselGames.map(({ dbId, title, emoji }) => ({ dbId, title, emoji })),
     { dbId: TRE_RUNDOR_ID, title: "Tre rundor", emoji: "🎭" },
     { dbId: HETA_KLAPPEN_ID, title: "Heta klappen", emoji: "💥" },
+    { dbId: TOMTESKALAN_ID, title: "Tomteskalan", emoji: "🎅" },
 ];
 
 interface Completion {
@@ -116,7 +117,7 @@ export default function LeaderboardPage() {
                     {eveningGames.map(game => `${game.emoji} ${game.title}`).join(" · ")}
                 </p>
                 <p className="relative mt-1 text-center">
-                    Varje spel ger 5, 3 och 2 poäng till de tre bästa och 1 poäng till övriga. I Tre rundor och Heta klappen räknas den senast sparade omgången.
+                    Varje spel ger 5, 3 och 2 poäng till de tre bästa och 1 poäng till övriga. I Tre rundor, Heta klappen och Tomteskalan räknas den senast sparade omgången.
                 </p>
             </section>
 

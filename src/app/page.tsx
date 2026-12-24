@@ -64,6 +64,20 @@ export default function Home() {
           <path d="M46 25c0-14 16-16 24-8" fill="none" stroke="currentColor" strokeWidth="4" />
           <path d="m72 4 3 8 8-2-5 7 6 6-9-1-3 8-3-8-8 1 5-6-5-7 8 2Z" fill="#e8590c" />
         </Stuga>
+        <Stuga
+          paint="blue"
+          title="Tomteskalan"
+          description="Spela upp situationen lagom starkt. Vem är en etta och vem är en femma?"
+          doors={[{ href: "/tomteskalan", label: "Starta Tomteskalan" }]}
+        >
+          <path d="M24 44c0 22 12 34 26 34s26-12 26-34Z" fill="#fcf4e1" />
+          <path d="M34 36h32v14q-16 10-32 0Z" fill="#e9b48c" />
+          <path d="M26 36Q34 4 62 4q14 2 18 20-10-8-14-4l8 16Z" fill="#c92a1c" />
+          <path d="M22 34h56v8H22z" fill="#fcf4e1" />
+          <circle cx="80" cy="26" r="6" fill="#fcf4e1" />
+          <path d="M42 47v.1M58 47v.1" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <path d="M42 60q8 9 16 0Z" fill="currentColor" />
+        </Stuga>
       </section>
 
       {/* Snowy ground: the cottages and the procession stand on its crest */}

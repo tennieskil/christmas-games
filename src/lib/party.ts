@@ -1,12 +1,14 @@
 import { supabase } from "@/lib/supabase";
 
 // The party games share the puzzle_completions table with the puzzles, so no migration is needed.
-// For these two ids, `duration_seconds` holds the SCORE, not a time:
+// For these ids, `duration_seconds` holds the SCORE, not a time:
 // - Tre rundor: number of guessed words (most wins)
 // - Heta klappen: number of times the team was holding the present (fewest wins)
+// - Tomteskalan: points (most wins)
 // All teams in one saved session share the same `completed_at`.
 export const TRE_RUNDOR_ID = 201;
 export const HETA_KLAPPEN_ID = 202;
+export const TOMTESKALAN_ID = 203;
 
 export async function saveScores(gameId: number, teams: string[], scores: number[]) {
     const completedAt = new Date().toISOString();

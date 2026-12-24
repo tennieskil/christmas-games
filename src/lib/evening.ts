@@ -1,4 +1,4 @@
-import { HETA_KLAPPEN_ID, TRE_RUNDOR_ID } from "@/lib/party";
+import { HETA_KLAPPEN_ID, TOMTESKALAN_ID, TRE_RUNDOR_ID } from "@/lib/party";
 import { gameResults, teamKey, type PuzzleCompletion } from "@/lib/standings";
 
 const PLACEMENT_POINTS = [5, 3, 2];
@@ -7,7 +7,7 @@ const PLACEMENT_POINTS = [5, 3, 2];
 function partyResults(completions: PuzzleCompletion[], gameId: number) {
     const rows = completions.filter((c) => c.puzzle_id === gameId);
     const latest = Math.max(...rows.map((c) => Date.parse(c.completed_at)));
-    const sign = gameId === TRE_RUNDOR_ID ? -1 : 1;
+    const sign = gameId === HETA_KLAPPEN_ID ? 1 : -1;
     return rows
         .filter((c) => Date.parse(c.completed_at) === latest)
         .map((c) => ({ team: c.team_name, value: sign * (c.duration_seconds ?? 0) }))
@@ -39,7 +39,7 @@ export function eveningStandings(completions: PuzzleCompletion[], puzzleIds: num
     for (const id of puzzleIds) {
         addGame(id, gameResults(completions, id).map((c) => ({ team: c.team_name, value: c.duration_seconds ?? 0 })));
     }
-    for (const id of [TRE_RUNDOR_ID, HETA_KLAPPEN_ID]) addGame(id, partyResults(completions, id));
+    for (const id of [TRE_RUNDOR_ID, HETA_KLAPPEN_ID, TOMTESKALAN_ID]) addGame(id, partyResults(completions, id));
 
     const sorted = [...teams.values()].sort((a, b) => b.total - a.total);
     for (const team of sorted) team.rank = sorted.findIndex((t) => t.total === team.total) + 1;

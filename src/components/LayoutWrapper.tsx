@@ -10,7 +10,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     const pathname = usePathname();
     const isPuzzlePage = pathname.startsWith("/puzzles/");
     const isJulpusselPage = pathname.startsWith("/julpussel/");
-    const isPartyPage = pathname.startsWith("/tre-rundor") || pathname.startsWith("/heta-klappen");
+    const isPartyPage = pathname.startsWith("/tre-rundor") || pathname.startsWith("/heta-klappen") || pathname.startsWith("/tomteskalan");
     const isHideHeader = isPuzzlePage || isJulpusselPage || isPartyPage;
 
     return (
