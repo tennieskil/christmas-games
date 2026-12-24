@@ -22,7 +22,7 @@ export default function Stuga({ paint, title, description, doors, children }: St
     const boards = `repeating-linear-gradient(90deg, ${wall} 0 16px, ${groove} 16px 18px)`;
 
     return (
-        <div className={`group relative flex flex-col w-full max-w-sm md:max-w-none md:w-[calc(33.333%-1rem)] transition-transform duration-300 hover:-translate-y-2 ${text}`}>
+        <div className={`group relative flex flex-col w-full max-w-sm md:max-w-none md:w-[calc(50%-0.5rem)] transition-transform duration-300 hover:-translate-y-2 ${text}`}>
             <svg aria-hidden viewBox="0 0 300 150" className="block w-full overflow-visible">
                 <circle className="smoke" cx="222" cy="14" r="8" fill="#dfe8f3" />
                 <circle className="smoke" cx="222" cy="14" r="8" fill="#dfe8f3" style={{ animationDelay: "-2.5s" }} />

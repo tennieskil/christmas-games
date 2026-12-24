@@ -10,10 +10,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     const pathname = usePathname();
     const isPuzzlePage = pathname.startsWith("/puzzles/");
     const isJulpusselPage = pathname.startsWith("/julpussel/");
-    const isEmojiPage = pathname.startsWith("/emojis");
     const isForeheadPage = pathname.startsWith("/forehead");
     const isPartyPage = pathname.startsWith("/tre-rundor") || pathname.startsWith("/heta-klappen");
-    const isHideHeader = isPuzzlePage || isJulpusselPage || isEmojiPage || isForeheadPage || isPartyPage;
+    const isHideHeader = isPuzzlePage || isJulpusselPage || isForeheadPage || isPartyPage;
 
     return (
         <>
@@ -27,7 +26,6 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                         </Link>
                         <div className="flex gap-5 md:gap-8 font-bold">
                             <Link href="/julpussel/1" className="hover:text-accent transition-colors">Pussel</Link>
-                            <Link href="/emojis" className="hover:text-accent transition-colors">Emojis</Link>
                         </div>
                     </div>
                     <KnitBand className="h-10" />

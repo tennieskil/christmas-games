@@ -9,7 +9,7 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 import LayoutWrapper from "@/components/LayoutWrapper";
 
 export const metadata: Metadata = {
-  title: "Julens Spelkväll",
+  title: "Julens Spel",
   description: "Festliga pussel och spel för julhelgen",
 };
 

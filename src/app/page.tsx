@@ -23,14 +23,14 @@ export default function Home() {
         </svg>
 
         <h1 className="mt-4 text-[clamp(4rem,13vw,9.5rem)] font-bold leading-[0.85] text-foreground [text-shadow:0_4px_0_#a62a1e,0_10px_34px_rgb(8_16_34/0.9)]">
-          Julens Spelkväll
+          Julens Spel
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg md:text-xl">
-          Häll upp glöggen, samla laget och knacka på i stugorna. Vilket lag vinner kvällen?
+          Häll upp glöggen, samla laget och knacka på i stugorna. Vilket lag vinner dagen?
         </p>
       </header>
 
-      <section aria-label="Spel" className="mx-auto mt-14 flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-14 px-4">
+      <section aria-label="Spel" className="mx-auto mt-14 flex max-w-4xl flex-wrap justify-center gap-x-4 gap-y-14 px-4">
         <Stuga
           paint="red"
           title="Julpussel"
@@ -66,17 +66,6 @@ export default function Home() {
         </Stuga>
         <Stuga
           paint="blue"
-          title="Gissa Låten"
-          description="Kan du namnge julklassikerna med hjälp av bara några emojis?"
-          doors={[{ href: "/emojis", label: "Starta Emojis" }]}
-        >
-          <path d="M34 60V20l36-8v40" fill="none" stroke="currentColor" strokeWidth="5" />
-          <path d="M34 28l36-8" stroke="currentColor" strokeWidth="7" />
-          <ellipse cx="27" cy="61" rx="9" ry="7" fill="currentColor" />
-          <ellipse cx="63" cy="53" rx="9" ry="7" fill="currentColor" />
-        </Stuga>
-        <Stuga
-          paint="red"
           title="Pannband"
           description="Håll mobilen mot pannan och låt laget gissa ordet!"
           doors={[{ href: "/forehead", label: "Starta Pannband" }]}

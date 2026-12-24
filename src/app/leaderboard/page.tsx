@@ -22,19 +22,14 @@ interface Completion {
 
 export default function LeaderboardPage() {
     const [completions, setCompletions] = useState<Completion[]>([]);
-    const [emojiCompletions, setEmojiCompletions] = useState<Completion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     const fetchData = async () => {
         if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return;
 
-        const [puzzlesRes, emojisRes] = await Promise.all([
-            supabase.from("puzzle_completions").select("*").order("completed_at", { ascending: true }),
-            supabase.from("emoji_completions").select("*").order("duration_seconds", { ascending: true })
-        ]);
+        const puzzlesRes = await supabase.from("puzzle_completions").select("*").order("completed_at", { ascending: true });
 
         if (puzzlesRes.data) setCompletions(puzzlesRes.data);
-        if (emojisRes.data) setEmojiCompletions(emojisRes.data);
         setIsLoading(false);
     };
 
@@ -52,24 +47,12 @@ export default function LeaderboardPage() {
             )
             .subscribe();
 
-        const emojisChannel = supabase
-            .channel("emoji_completions_changes")
-            .on("postgres_changes", { event: "INSERT", schema: "public", table: "emoji_completions" },
-                payload => {
-                    setEmojiCompletions(prev => [...prev, payload.new as Completion].sort((a, b) =>
-                        (a.duration_seconds || 0) - (b.duration_seconds || 0)
-                    ));
-                }
-            )
-            .subscribe();
-
         // Catches results the live channel missed, such as after a network drop
         const interval = setInterval(fetchData, 30000);
 
         return () => {
             clearInterval(interval);
             supabase.removeChannel(puzzlesChannel);
-            supabase.removeChannel(emojisChannel);
         };
     }, []);
 
@@ -94,7 +77,7 @@ export default function LeaderboardPage() {
 
             <section className="mb-20">
                 <h2 className="text-4xl font-bold mb-8 flex items-center gap-3">
-                    👑 Kvällens ställning
+                    👑 Dagens ställning
                 </h2>
                 <div className="kort overflow-x-auto">
                     <table className="w-full text-left text-lg md:text-3xl">
@@ -208,47 +191,6 @@ export default function LeaderboardPage() {
                             </div>
                         );
                     })}
-                </div>
-            </section>
-
-            <section>
-                <h2 className="text-4xl font-bold mb-8 flex items-center gap-3">
-                    🎤 Emoji-quiz Leaderboard
-                </h2>
-                <div className="kort overflow-x-auto">
-                    <table className="w-full text-left">
-                        <thead className="bg-primary text-foreground font-bold">
-                            <tr>
-                                <th className="p-4">Rank</th>
-                                <th className="p-4">Lag</th>
-                                <th className="p-4">Tid</th>
-                                <th className="p-4 text-right">Slutfört</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-primary/10">
-                            {emojiCompletions.map((c, idx) => (
-                                <tr key={idx} className="hover:bg-primary/5 transition-colors">
-                                    <td className="p-4 font-bold">
-                                        {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`}
-                                    </td>
-                                    <td className="p-4 font-bold">{c.team_name}</td>
-                                    <td className="p-4 font-mono text-primary font-bold">
-                                        ⏱️ {formatDuration(c.duration_seconds)}
-                                    </td>
-                                    <td className="p-4 text-right text-sm text-ink/75">
-                                        {new Date(c.completed_at).toLocaleTimeString()}
-                                    </td>
-                                </tr>
-                            ))}
-                            {emojiCompletions.length === 0 && (
-                                <tr>
-                                    <td colSpan={4} className="p-8 text-center text-ink/75 italic">
-                                        Väntar på första laget...
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
                 </div>
             </section>
 
