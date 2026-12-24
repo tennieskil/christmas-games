@@ -67,7 +67,7 @@ export default function Home() {
         <Stuga
           paint="blue"
           title="Tomteskalan"
-          description="Spela upp situationen lagom starkt. Vem är en etta och vem är en femma?"
+          description="Spela upp situationen lagom starkt. Vem är en etta och vem är en tia?"
           doors={[{ href: "/tomteskalan", label: "Starta Tomteskalan" }]}
         >
           <path d="M24 44c0 22 12 34 26 34s26-12 26-34Z" fill="#fcf4e1" />

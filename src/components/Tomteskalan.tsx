@@ -17,7 +17,7 @@ const initialState = {
     round: 0,
     /** Whose turn it is with the phone, or how many numbers have been revealed */
     step: 0,
-    /** Each team's performer has one secret number, 1-5 */
+    /** Each team's performer has one secret number, 1-10 */
     numbers: [] as number[],
     /** Each team's locked answer: performers from lowest to highest */
     guesses: [] as number[][],
@@ -59,7 +59,7 @@ export default function Tomteskalan() {
             <h2 className="font-sans text-3xl font-black">{situation.text}</h2>
             <p className="flex justify-between gap-6 text-left">
                 <span><b className="block text-3xl text-secondary">1</b>{situation.low}</span>
-                <span className="text-right"><b className="block text-3xl text-primary">5</b>{situation.high}</span>
+                <span className="text-right"><b className="block text-3xl text-primary">10</b>{situation.high}</span>
             </p>
         </div>
     );
@@ -69,9 +69,9 @@ export default function Tomteskalan() {
             {phase === "setup" && (
                 <div className="max-w-md w-full space-y-8">
                     <h1 className="text-6xl md:text-7xl font-bold">Tomteskalan</h1>
-                    <p className="text-xl">Alla spelar upp samma situation, men olika starkt. Vem är en etta och vem är en femma?</p>
+                    <p className="text-xl">Alla spelar upp samma situation, men olika starkt. Vem är en etta och vem är en tia?</p>
                     <ol className="julkort mt-10 p-6 space-y-4 text-left">
-                        <li>🙋 Varje lag skickar fram <b>en spelare</b>, som får ett hemligt nummer mellan 1 och 5. Ingen får samma.</li>
+                        <li>🙋 Varje lag skickar fram <b>en spelare</b>, som får ett hemligt nummer mellan 1 och 10. Ingen får samma.</li>
                         <li>🎭 Spelarna spelar upp situationen en i taget, så starkt som numret säger. Säg inga siffror!</li>
                         <li>🤫 Lagen gissar i vilken ordning spelarna ska stå, från lägst till högst. Den som spelade får inte hjälpa till.</li>
                         <li>⭐ 1 poäng för varje spelare på rätt plats och 2 extra om hela ordningen stämmer.</li>
@@ -87,7 +87,7 @@ export default function Tomteskalan() {
                     <h1 className="text-6xl font-bold">Runda {game.round + 1}</h1>
                     <p className="text-xl">Varje lag skickar fram en spelare. Byt spelare varje runda.</p>
                     <button
-                        onClick={() => setGame({ ...game, phase: "secret", step: 0, guesses: [], numbers: shuffle([1, 2, 3, 4, 5]).slice(0, teams.length) })}
+                        onClick={() => setGame({ ...game, phase: "secret", step: 0, guesses: [], numbers: shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, teams.length) })}
                         className="btn-primary w-full text-3xl py-6"
                     >
                         Dela ut nummer
