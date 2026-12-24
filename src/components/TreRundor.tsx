@@ -53,7 +53,7 @@ export default function TreRundor() {
                     </div>
                     <p className="text-6xl font-black font-mono text-accent">{Math.max(0, Math.ceil((endsAt - now) / 1000))}</p>
                 </div>
-                <h1 className="font-sans flex-1 flex items-center justify-center text-center text-5xl md:text-8xl font-black break-words hyphens-auto" lang="sv">
+                <h1 className="font-sans flex-1 flex items-center justify-center text-center text-[min(3rem,11.5vw)] md:text-8xl font-black break-words hyphens-auto" lang="sv">
                     {game.pool[0]}
                 </h1>
                 <div className="grid grid-cols-3 gap-4 pb-4">
