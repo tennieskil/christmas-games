@@ -8,16 +8,17 @@ export default function Home() {
           Julens Spelkväll
         </h1>
         <p className="text-xl text-gray-600 mb-12 dark:text-gray-300">
-          Den ultimata julutmaningen. Lös tändsticksproblem och gissa jullåtarna från emojis. Kan du klara alla?
+          Den ultimata julutmaningen. Lös julpussel i lag och gissa jullåtarna från emojis. Kan du klara alla?
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Link href="/puzzles/1" className="glass-card p-8 group hover:scale-[1.02] transition-transform flex flex-col items-center">
-            <div className="text-6xl mb-4 group-hover:rotate-12 transition-transform">🔥</div>
-            <h2 className="text-2xl font-bold mb-2">Tändsticksproblem</h2>
-            <p className="text-gray-500 mb-6">Logiska utmaningar som testar din hjärna under julhelgen.</p>
-            <span className="btn-primary">Starta Pussel</span>
-          </Link>
+          <div className="glass-card p-8 group hover:scale-[1.02] transition-transform flex flex-col items-center">
+            <div className="text-6xl mb-4 group-hover:rotate-12 transition-transform">🎁</div>
+            <h2 className="text-2xl font-bold mb-2">Julpussel</h2>
+            <p className="text-gray-500 mb-6">Tre logiska pussel för lag om 3–4 personer. Varje lag har två mobiler, med halva ledtrådarna på varje.</p>
+            <Link href="/julpussel/1" className="btn-primary w-full mb-3">Huvudmobil</Link>
+            <Link href="/julpussel/medhjalpare" className="btn-secondary w-full">Medhjälparmobil</Link>
+          </div>
 
           <Link href="/emojis" className="glass-card p-8 group hover:scale-[1.02] transition-transform flex flex-col items-center">
             <div className="text-6xl mb-4 group-hover:-rotate-12 transition-transform">🎶</div>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-export function useGameState(type: "puzzles" | "emojis") {
+export function useGameState(type: "puzzles" | "emojis" | "julpussel") {
     const [solvedLevels, setSolvedLevels] = useState<number[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
 

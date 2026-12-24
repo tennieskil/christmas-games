@@ -6,9 +6,10 @@ import Link from "next/link";
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isPuzzlePage = pathname.startsWith("/puzzles/");
+    const isJulpusselPage = pathname.startsWith("/julpussel/");
     const isEmojiPage = pathname.startsWith("/emojis");
     const isForeheadPage = pathname.startsWith("/forehead");
-    const isHideHeader = isPuzzlePage || isEmojiPage || isForeheadPage;
+    const isHideHeader = isPuzzlePage || isJulpusselPage || isEmojiPage || isForeheadPage;
 
     return (
         <>
@@ -18,7 +19,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                         🎄 Julspel
                     </Link>
                     <div className="flex gap-8 font-medium">
-                        <Link href="/puzzles/1" className="hover:text-primary transition-colors">Pussel</Link>
+                        <Link href="/julpussel/1" className="hover:text-primary transition-colors">Pussel</Link>
                         <Link href="/emojis" className="hover:text-primary transition-colors">Emojis</Link>
                     </div>
                 </nav>
