@@ -14,14 +14,17 @@ const FLAMES = [
     [40, 110, 1], [70, 95, 1.4], [100, 92, 1.7], [130, 96, 1.5], [160, 70, 1.3], [184, 62, 0.9], [66, 190, 1], [146, 190, 1.1],
 ];
 
-export default function Julbock() {
+export default function Julbock({ onBurnt }: { onBurnt?: () => void }) {
     const [state, setState] = useState<GoatState>("standing");
 
     useEffect(() => {
         if (state !== "burning") return;
-        const timer = setTimeout(() => setState("burnt"), 4500);
+        const timer = setTimeout(() => {
+            setState("burnt");
+            onBurnt?.();
+        }, 4500);
         return () => clearTimeout(timer);
-    }, [state]);
+    }, [state, onBurnt]);
 
     const straw = state === "burnt" ? "#3a3231" : "#e0a83a";
     const strand = state === "burnt" ? "#574b48" : "#f8d37c";

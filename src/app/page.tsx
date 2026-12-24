@@ -92,9 +92,12 @@ export default function Home() {
             <Julbock />
             <KalleAnkaTv />
           </section>
-          <div className="pb-14 text-center">
+          <div className="flex flex-wrap justify-center gap-4 pb-14">
             <Link href="/leaderboard" className="btn-secondary">
               Värdvy: topplistan live
+            </Link>
+            <Link href="/qr" className="btn-secondary">
+              Visa QR-kod
             </Link>
           </div>
           <KnitBand className="h-28" />

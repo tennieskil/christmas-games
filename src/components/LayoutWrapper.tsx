@@ -1,17 +1,47 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import DalaHorse from "./DalaHorse";
+import Julbock from "./Julbock";
 import KnitBand from "./KnitBand";
 import Scenery from "./Scenery";
+import { useIsClient } from "@/hooks/useStoredState";
+
+// Visitors must burn the Gävle goat once per device before they get in
+const GOAT_BURNT_KEY = "gavlebocken_brand";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
+    const isClient = useIsClient();
+    const [burnt, setBurnt] = useState(false);
     const isPuzzlePage = pathname.startsWith("/puzzles/");
     const isJulpusselPage = pathname.startsWith("/julpussel/");
     const isPartyPage = pathname.startsWith("/tre-rundor") || pathname.startsWith("/heta-klappen") || pathname.startsWith("/tomteskalan");
     const isHideHeader = isPuzzlePage || isJulpusselPage || isPartyPage;
+
+    // localStorage only exists in the browser, so the server renders just the scenery
+    if (!isClient) return <Scenery />;
+
+    if (!burnt && localStorage.getItem(GOAT_BURNT_KEY) !== "1") {
+        return (
+            <>
+                <Scenery />
+                <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-12">
+                    <h1 className="text-center text-6xl md:text-8xl font-bold leading-none">
+                        Bränn bocken för att komma in
+                    </h1>
+                    <Julbock
+                        onBurnt={() => {
+                            localStorage.setItem(GOAT_BURNT_KEY, "1");
+                            setBurnt(true);
+                        }}
+                    />
+                </main>
+            </>
+        );
+    }
 
     return (
         <>
