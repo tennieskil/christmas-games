@@ -1,5 +1,4 @@
 import { paketPresents } from "@/data/julpussel";
-import { PaperTable } from "./Klappar";
 import { FeedbackSymbols } from "./Kodlas";
 
 const tile = "w-11 h-11 rounded-lg flex items-center justify-center text-xl font-bold";
@@ -48,10 +47,7 @@ function KlappRules() {
     return (
         <>
             <p>Fem julfigurer fick <b>varsin klapp</b> och öppnade dem <b>en i taget</b>. Lista ut vem som fick vad, och i vilken ordning de öppnade.</p>
-            <p><b>Ta fram papper och penna</b> och rita av den här tabellen. Gör rutorna stora!</p>
-            <PaperTable />
-            <p className="text-sm">Exempel: om Julbocken öppnade först och fick en boll skriver ni Julbocken och Boll under 1:a.</p>
-            <p>När ni har löst pusslet på papper fyller ni i svaret på huvudmobilen.</p>
+            <p>Fyll i tabellen på huvudmobilen. Ni kan ändra hur mycket ni vill innan ni kontrollerar svaret.</p>
             <p><b>Precis före</b> och <b>precis efter</b> betyder direkt intill, utan någon emellan. <b>Någon gång före</b> eller <b>efter</b> kan vara långt ifrån.</p>
             <p>Era två mobiler visar olika ledtrådar. Läs upp dem för varandra!</p>
         </>
