@@ -31,30 +31,6 @@ export function KlappHalf({ phone }: { phone: Phone }) {
 
 const places = ["1:a", "2:a", "3:a", "4:a", "5:a"];
 
-/** The table teams copy on paper before they start. */
-export function PaperTable() {
-    return (
-        <div className="space-y-2">
-            <table className="w-full table-fixed border-collapse bg-white text-gray-900 text-center font-bold">
-                <tbody>
-                    <tr>
-                        <td className="border-2 border-gray-900 h-9" />
-                        {places.map((place) => <th key={place} className="border-2 border-gray-900">{place}</th>)}
-                    </tr>
-                    {["Vem", "Klapp"].map((label) => (
-                        <tr key={label}>
-                            <th className="border-2 border-gray-900 h-14">{label}</th>
-                            {places.map((place) => <td key={place} className="border-2 border-gray-900" />)}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-            <p><b>Vem:</b> {klappPeople.join(", ")}</p>
-            <p><b>Klapp:</b> {klappPresents.map((p) => p.name).join(", ")}</p>
-        </div>
-    );
-}
-
 interface KlappState {
     /** Index of the person and present chosen for each place */
     who: (number | null)[];
@@ -83,7 +59,7 @@ export default function Klappar(check: CheckProps) {
 
             <section>
                 <h2 className="font-sans font-bold">Lagets svar</h2>
-                <p className="text-sm mb-2">Lös pusslet på papper först. Fyll sedan i svaret här.</p>
+                <p className="text-sm mb-2">Fyll i efter hand. Ni kan ändra tills allt stämmer.</p>
                 <div className="grid gap-2 items-center" style={{ gridTemplateColumns: "2.25rem repeat(2, minmax(0, 1fr))" }}>
                     <span />
                     {columns.map((c) => <span key={c.key} className="font-bold">{c.title}</span>)}
