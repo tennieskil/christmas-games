@@ -15,7 +15,7 @@ export default function TeamSetup({ onStart }: { onStart: (teams: string[]) => v
     };
 
     return (
-        <div className="glass-card p-6 space-y-3">
+        <div className="julkort p-6 space-y-3">
             <p className="font-bold">Vilka lag spelar?</p>
             <p className="text-sm opacity-70">Använd samma lagnamn som i pusslen, så räknas allt ihop i topplistan.</p>
             {names.map((name, i) => (
@@ -26,7 +26,7 @@ export default function TeamSetup({ onStart }: { onStart: (teams: string[]) => v
                     aria-label={`Lag ${i + 1}`}
                     placeholder={`Lag ${i + 1}`}
                     onChange={(e) => setNames(names.map((n, j) => (j === i ? e.target.value : n)))}
-                    className="w-full p-3 rounded-xl border-2 border-primary/20 bg-white/50 dark:bg-white/10 text-center text-xl outline-none focus:border-primary"
+                    className="lagnamn"
                 />
             ))}
             {names.length < 4 && (

@@ -74,7 +74,7 @@ export default function EmojiQuizPage() {
             particleCount: 150,
             spread: 70,
             origin: { y: 0.6 },
-            colors: ["#c41e3a", "#2d5a27", "#d4af37"]
+            colors: ["#a62a1e", "#23573c", "#f6bd4f", "#fcf4e1"]
         });
     };
 
@@ -87,10 +87,10 @@ export default function EmojiQuizPage() {
     if (view === 'START') {
         return (
             <div className="max-w-4xl mx-auto p-8 text-center min-h-[70vh] flex flex-col items-center justify-center">
-                <h1 className="text-6xl font-black mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                <h1 className="text-5xl md:text-7xl font-bold mb-6">
                     🎅 Julquiz: Emoji-utmaningen
                 </h1>
-                <p className="text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-2xl">
+                <p className="text-xl md:text-2xl mb-12 max-w-2xl">
                     Gissa titlarna. 10 frågor. Timer startar när du klickar på knappen!
                 </p>
 
@@ -98,14 +98,14 @@ export default function EmojiQuizPage() {
                     <input
                         type="text"
                         placeholder="Skriv in lagnamn..."
-                        className="w-full p-4 rounded-xl border-2 border-primary/20 bg-white/50 focus:border-primary outline-none text-center text-xl"
+                        className="lagnamn"
                         value={teamName}
                         onChange={(e) => setTeamName(e.target.value)}
                     />
                     <button
                         onClick={handleStart}
                         disabled={!teamName.trim()}
-                        className={`w-full btn-primary text-2xl px-16 py-6 shadow-xl shadow-primary/20 transform hover:scale-105 transition-all ${!teamName.trim() ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
+                        className={`w-full btn-primary text-2xl px-8 py-6 ${!teamName.trim() ? 'opacity-50 cursor-not-allowed grayscale' : ''}`}
                     >
                         Starta Quiz 🔥
                     </button>
@@ -119,13 +119,13 @@ export default function EmojiQuizPage() {
         return (
             <div className="max-w-4xl mx-auto p-8 text-center min-h-[70vh] flex flex-col items-center justify-center">
                 <div className="text-8xl mb-8 animate-bounce">🏆</div>
-                <h1 className="text-5xl font-black mb-4">Bra jobbat, {teamName}!</h1>
-                <p className="text-2xl text-gray-500 mb-8">
+                <h1 className="text-5xl md:text-6xl font-bold mb-4">Bra jobbat, {teamName}!</h1>
+                <p className="text-xl md:text-2xl mb-12">
                     {isSubmitting ? "Sparar ditt resultat..." : "Ditt resultat har sparats i leaderboarden."}
                 </p>
 
-                <div className="glass-card p-12 mb-12">
-                    <p className="text-sm uppercase tracking-widest text-gray-400 font-bold mb-2">Din Tid</p>
+                <div className="julkort p-12 mb-12">
+                    <p className="font-bold mb-2">Din Tid</p>
                     <p className="text-7xl font-mono font-black text-primary">{formatTime(totalTime)}</p>
                 </div>
 
@@ -139,22 +139,22 @@ export default function EmojiQuizPage() {
     const currentQuestion = emojiQuiz[currentIndex];
 
     return (
-        <div className="max-w-4xl mx-auto p-8 min-h-[80vh] flex flex-col">
+        <div className="max-w-4xl mx-auto p-4 md:p-8 min-h-[80vh] flex flex-col">
             <div className="flex justify-between items-center mb-12">
                 <div className="flex flex-col">
-                    <div className="text-gray-400 font-bold tracking-widest uppercase text-xs">
+                    <div className="font-bold">
                         Fråga {currentIndex + 1} av {emojiQuiz.length}
                     </div>
-                    <div className="text-primary font-bold">{teamName}</div>
+                    <div className="text-accent font-bold">{teamName}</div>
                 </div>
-                <div className="text-2xl font-mono font-bold text-primary flex items-center gap-2">
+                <div className="text-2xl font-mono font-bold text-accent flex items-center gap-2">
                     ⏱️ {formatTime(elapsed)}
                 </div>
             </div>
 
             <div className="flex-grow flex flex-col items-center justify-center">
-                <div className="glass-card p-16 w-full flex flex-col items-center justify-center min-h-[300px] transform transition-all duration-500">
-                    <div className="text-9xl mb-4 animate-in zoom-in duration-300">
+                <div className="julkort p-6 md:p-16 w-full flex flex-col items-center justify-center min-h-[300px] transform transition-all duration-500">
+                    <div className="text-7xl md:text-9xl text-center animate-in zoom-in duration-300">
                         {currentQuestion.emojis}
                     </div>
                 </div>
@@ -164,7 +164,7 @@ export default function EmojiQuizPage() {
                 <button
                     onClick={handlePrev}
                     disabled={currentIndex === 0}
-                    className={`btn-secondary flex-1 py-4 text-xl ${currentIndex === 0 ? 'opacity-20 cursor-not-allowed' : ''}`}
+                    className={`btn-secondary flex-1 px-3 py-4 text-lg md:text-xl ${currentIndex === 0 ? 'opacity-20 cursor-not-allowed' : ''}`}
                 >
                     ← Föregående
                 </button>
@@ -172,14 +172,14 @@ export default function EmojiQuizPage() {
                 {currentIndex === emojiQuiz.length - 1 ? (
                     <button
                         onClick={handleFinish}
-                        className="btn-primary flex-1 py-4 text-xl shadow-lg shadow-primary/20"
+                        className="btn-primary flex-1 px-3 py-4 text-lg md:text-xl"
                     >
                         Avsluta & Stoppa Tid 🏁
                     </button>
                 ) : (
                     <button
                         onClick={handleNext}
-                        className="btn-primary flex-1 py-4 text-xl shadow-lg shadow-primary/20"
+                        className="btn-primary flex-1 px-3 py-4 text-lg md:text-xl"
                     >
                         Nästa →
                     </button>

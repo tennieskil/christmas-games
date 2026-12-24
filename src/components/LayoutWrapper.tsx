@@ -2,6 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import DalaHorse from "./DalaHorse";
+import KnitBand from "./KnitBand";
+import Scenery from "./Scenery";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -14,15 +17,20 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
 
     return (
         <>
+            <Scenery />
             {!isHideHeader && (
-                <nav className="fixed top-0 w-full z-50 p-6 flex justify-between items-center bg-white/10 backdrop-blur-md border-b border-white/20">
-                    <Link href="/" className="text-2xl font-bold tracking-tighter text-secondary">
-                        🎄 Julspel
-                    </Link>
-                    <div className="flex gap-8 font-medium">
-                        <Link href="/julpussel/1" className="hover:text-primary transition-colors">Pussel</Link>
-                        <Link href="/emojis" className="hover:text-primary transition-colors">Emojis</Link>
+                <nav className="fixed top-0 w-full z-50 bg-primary shadow-[0_8px_24px_rgb(3_8_20/0.5)]">
+                    <div className="px-4 md:px-6 py-2 flex justify-between items-center">
+                        <Link href="/" className="flex items-center gap-2 rounded-lg font-display text-3xl font-bold">
+                            <span className="rounded-full bg-foreground p-1.5"><DalaHorse className="size-8" /></span>
+                            Julspel
+                        </Link>
+                        <div className="flex gap-5 md:gap-8 font-bold">
+                            <Link href="/julpussel/1" className="hover:text-accent transition-colors">Pussel</Link>
+                            <Link href="/emojis" className="hover:text-accent transition-colors">Emojis</Link>
+                        </div>
                     </div>
+                    <KnitBand className="h-10" />
                 </nav>
             )}
             <main className={`${isHideHeader ? 'pt-4 md:pt-8' : 'pt-24'} min-h-screen`}>

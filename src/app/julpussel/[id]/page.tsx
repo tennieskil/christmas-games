@@ -59,20 +59,20 @@ function TeamGate({ children }: { children: (teamName: string) => React.ReactNod
     return (
         <div className="max-w-md mx-auto p-6 text-center">
             <form
-                className="glass-card p-6 space-y-6"
+                className="julkort mt-6 p-6 space-y-6"
                 onSubmit={(e) => {
                     e.preventDefault();
                     setTeamName(input.trim());
                 }}
             >
-                <h1 className="text-3xl font-bold">Lagets huvudmobil</h1>
+                <h1 className="text-4xl font-bold">Lagets huvudmobil</h1>
                 <p>Varje lag använder <b>två mobiler</b>. På huvudmobilen går klockan, och där svarar ni.</p>
                 <input
                     type="text"
                     aria-label="Lagnamn"
                     placeholder="Lagnamn, t.ex. Lag Rudolf"
                     maxLength={40}
-                    className="w-full p-4 rounded-xl border-2 border-primary/20 bg-white text-gray-900 focus:border-primary outline-none text-center text-xl"
+                    className="lagnamn"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                 />
@@ -160,7 +160,7 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
             particleCount: 150,
             spread: 100,
             origin: { y: 0.6 },
-            colors: ["#c41e3a", "#2d5a27", "#d4af37"],
+            colors: ["#a62a1e", "#23573c", "#f6bd4f", "#fcf4e1"],
         });
         send(finished);
     };
@@ -168,11 +168,11 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
     const isLast = game.id === julpusselGames.length;
 
     return (
-        <div className="max-w-xl mx-auto p-3 pb-12 space-y-4">
-            <header className="glass-card p-4 flex justify-between items-center gap-3">
+        <div className="max-w-xl mx-auto p-3 pb-12 space-y-6">
+            <header className="kort p-4 flex justify-between items-center gap-3">
                 <div>
                     <p className="text-sm">Pussel {game.id} av {julpusselGames.length}</p>
-                    <h1 className="text-2xl font-bold leading-tight">{game.emoji} {game.title}</h1>
+                    <h1 className="text-3xl font-bold leading-tight">{game.emoji} {game.title}</h1>
                     <p className="font-bold break-words">{teamName}</p>
                 </div>
                 {isPlaying && (
@@ -187,17 +187,17 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
 
             {!progress && (
                 <>
-                    <section className="glass-card p-5">
-                        <h2 className="text-xl font-bold mb-3">Så funkar det</h2>
+                    <section className="kort p-5">
+                        <h2 className="text-3xl font-bold mb-3">Så funkar det</h2>
                         <Rules gameId={game.id} />
                     </section>
-                    <section className="glass-card p-5 space-y-3">
-                        <h2 className="text-xl font-bold">Innan ni startar</h2>
+                    <section className="kort p-5 space-y-3">
+                        <h2 className="text-3xl font-bold">Innan ni startar</h2>
                         <p>Öppna samma sida på lagets andra mobil och tryck <b>Medhjälparmobil</b>.</p>
                         <p>När ni startar tiden visas en <b>startkod</b> här. Skriv in den på andra mobilen, så visas andra halvan av pusslet där. Dela upp er på mobilerna och prata med varandra, men visa inte skärmarna!</p>
                         <button
                             onClick={handleStart}
-                            className="bg-black hover:bg-gray-800 text-white text-2xl py-6 shadow-2xl active:scale-95 w-full rounded-2xl font-black transition-all border-4 border-white/20"
+                            className="btn-primary text-2xl py-6 w-full"
                         >
                             ⏱️ Starta tiden
                         </button>
@@ -207,17 +207,17 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
 
             {isPlaying && (
                 <>
-                    <details className="glass-card p-4">
+                    <details className="kort p-4">
                         <summary className="font-bold cursor-pointer">Regler</summary>
                         <div className="mt-3"><Rules gameId={game.id} /></div>
                     </details>
-                    <section className="glass-card p-3">
+                    <section className="kort p-3">
                         <Board
                             lockLeft={Math.max(0, Math.ceil((progress.lockedUntil - now) / 1000))}
                             onAnswer={handleAnswer}
                         />
                     </section>
-                    <p className="glass-card p-3 text-center text-sm">
+                    <p className="kort p-3 text-center text-sm">
                         Strular andra mobilen?{" "}
                         <a href="/julpussel/medhjalpare" target="_blank" className="underline">Öppna andra halvan här</a>
                     </p>
@@ -225,7 +225,7 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
             )}
 
             {result && (
-                <section className="glass-card p-6 text-center space-y-5">
+                <section className="julkort p-6 text-center space-y-5">
                     <p className="text-6xl">🏆</p>
                     <h2 className="text-3xl font-bold">{isLast ? "Ni har löst alla tre!" : "Rätt svar!"}</h2>
                     <p className="text-5xl font-mono font-black">{formatTime(result.seconds)}</p>
@@ -248,7 +248,7 @@ function Game({ game, teamName, onSolved }: { game: JulpusselGame; teamName: str
             )}
 
             {!isPlaying && (
-                <button onClick={resetPhone} className="glass-card block mx-auto text-sm underline px-5 py-3">Byt lag på den här mobilen</button>
+                <button onClick={resetPhone} className="kort block mx-auto text-sm underline px-5 py-3">Byt lag på den här mobilen</button>
             )}
         </div>
     );

@@ -66,12 +66,12 @@ export default function Kodlas(check: CheckProps) {
     return (
         <div className="space-y-5 touch-manipulation">
             <section>
-                <h2 className="font-bold mb-2">Gissningar (andra mobilen har fler)</h2>
+                <h2 className="font-sans font-bold mb-2">Gissningar (andra mobilen har fler)</h2>
                 <KodHalf phone="main" />
             </section>
 
             <section>
-                <h2 className="font-bold">Anteckningar</h2>
+                <h2 className="font-sans font-bold">Anteckningar</h2>
                 <p className="text-sm mb-2">Tryck: röd = finns inte i koden, grön = finns i koden.</p>
                 <div className="grid grid-cols-8 gap-1">
                     {KOD_DIGITS.map((d) => (
@@ -92,7 +92,7 @@ export default function Kodlas(check: CheckProps) {
             </section>
 
             <section>
-                <h2 className="font-bold mb-2">Lagets kod</h2>
+                <h2 className="font-sans font-bold mb-2">Lagets kod</h2>
                 <div className="flex justify-center gap-3 mb-3">
                     {code.map((d, i) => (
                         <button

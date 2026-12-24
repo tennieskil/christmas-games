@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Grenze_Gotisch, Outfit } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const grenze = Grenze_Gotisch({ subsets: ["latin"], variable: "--font-grenze" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 import LayoutWrapper from "@/components/LayoutWrapper";
 
 export const metadata: Metadata = {
-  title: "Julens Spel 2025",
+  title: "Julens Spelkväll",
   description: "Festliga pussel och spel för julhelgen",
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="sv">
-      <body className={`${inter.variable} ${outfit.variable} antialiased font-sans`}>
+      <body className={`${grenze.variable} ${outfit.variable} antialiased font-sans`}>
         <LayoutWrapper>
           {children}
         </LayoutWrapper>

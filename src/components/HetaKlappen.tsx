@@ -72,13 +72,13 @@ export default function HetaKlappen() {
     return (
         <div
             onClick={phase === "ticking" ? enableSound : undefined}
-            className={`min-h-[90dvh] flex flex-col items-center justify-center p-4 text-center ${phase === "boom" ? "bg-primary text-white" : ""}`}
+            className={`min-h-[90dvh] flex flex-col items-center justify-center p-4 text-center ${phase === "boom" ? "-mt-4 md:-mt-8 min-h-dvh bg-primary" : ""}`}
         >
             {phase === "setup" && (
-                <div className="max-w-md w-full space-y-6">
-                    <h1 className="text-6xl font-black text-primary">Heta klappen</h1>
+                <div className="max-w-md w-full space-y-8">
+                    <h1 className="text-6xl md:text-7xl font-bold">Heta klappen</h1>
                     <p className="text-xl">Klappen tickar! Säg något som passar kategorin och skicka mobilen vidare innan det smäller.</p>
-                    <ul className="glass-card p-6 space-y-4 text-left">
+                    <ul className="julkort mt-10 p-6 space-y-4 text-left">
                         <li>🪑 Sitt i ring så att lagen sitter <b>varannan</b>.</li>
                         <li>🎁 Säg en sak i kategorin och skicka sedan mobilen till vänster. Ingen får säga samma sak två gånger.</li>
                         <li>💥 Laget som håller mobilen när det smäller får en smäll.</li>
@@ -91,12 +91,12 @@ export default function HetaKlappen() {
             )}
 
             {phase === "ready" && (
-                <div className="max-w-md w-full space-y-6">
+                <div className="max-w-md w-full space-y-8">
                     <p className="font-bold opacity-70">Runda {game.round + 1}</p>
                     <div className="text-8xl">🎁</div>
                     <p className="text-xl">{game.round === 0 ? "Vem som helst kan börja." : "Den som höll klappen börjar."} Kategorin visas när ni startar.</p>
                     <button onClick={startRound} className="btn-primary w-full text-3xl py-6">Tänd klappen</button>
-                    <ul className="glass-card p-4 divide-y divide-primary/10">
+                    <ul className="kort p-4 divide-y divide-primary/10">
                         {game.teams.map((t, i) => (
                             <li key={t} className="flex justify-between gap-4 p-2 font-bold">
                                 <span className="break-words min-w-0 text-left">{t}</span>
@@ -116,18 +116,18 @@ export default function HetaKlappen() {
             {phase === "ticking" && (
                 <div className="space-y-10 select-none">
                     <div className="text-9xl animate-bounce">🎁</div>
-                    <h1 className="text-5xl md:text-8xl font-black break-words">{category}</h1>
+                    <h1 className="font-sans text-5xl md:text-8xl font-black break-words">{category}</h1>
                     <p className="text-xl font-bold opacity-70">Säg en sak och skicka vidare!</p>
                 </div>
             )}
 
             {phase === "boom" && (
-                <div className="max-w-md w-full space-y-6">
+                <div className="max-w-md w-full space-y-8">
                     <div className="text-9xl">💥</div>
-                    <h1 className="text-6xl font-black">PANG!</h1>
+                    <h1 className="text-8xl font-bold">PANG!</h1>
                     <p className="text-xl font-bold">Vilket lag höll klappen?</p>
                     {game.teams.map((t, i) => (
-                        <button key={t} onClick={() => burn(i)} className="block w-full rounded-3xl bg-white text-black p-5 text-2xl font-black break-words active:scale-95">
+                        <button key={t} onClick={() => burn(i)} className="block w-full rounded-lg bg-foreground text-ink p-5 text-2xl font-black break-words active:scale-95">
                             {t}
                         </button>
                     ))}

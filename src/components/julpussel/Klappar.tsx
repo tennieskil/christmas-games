@@ -66,7 +66,7 @@ export default function Klappar(check: CheckProps) {
     return (
         <div className="space-y-4">
             {/* Stays in view while the clues scroll, unless the screen is too low */}
-            <div className="[@media(min-height:600px)]:sticky top-2 z-10 bg-emerald-50 text-gray-900 rounded-2xl p-2 shadow-lg touch-manipulation select-none">
+            <div className="[@media(min-height:600px)]:sticky top-2 z-10 bg-snow text-gray-900 rounded-2xl p-2 shadow-lg touch-manipulation select-none">
                 <div className="grid grid-cols-3 gap-1 mb-2">
                     {tables.map((t, i) => (
                         <button
@@ -110,7 +110,7 @@ export default function Klappar(check: CheckProps) {
             </div>
 
             <section>
-                <h2 className="font-bold mb-2">Ledtrådar (andra mobilen har fler)</h2>
+                <h2 className="font-sans font-bold mb-2">Ledtrådar (andra mobilen har fler)</h2>
                 <KlappHalf phone="main" />
             </section>
 

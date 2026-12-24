@@ -35,8 +35,8 @@ export default function PartyResult({ gameId, teams, scores, fewestWins, unit, s
     return (
         <div className="text-center space-y-6 w-full max-w-md">
             <div className="text-7xl">🏆</div>
-            <h1 className="text-5xl font-black text-primary">Slutresultat</h1>
-            <ol className="glass-card p-4 divide-y divide-primary/10">
+            <h1 className="text-6xl font-bold">Slutresultat</h1>
+            <ol className="kort p-4 divide-y divide-primary/10">
                 {order.map((i) => (
                     <li key={i} className="flex justify-between gap-4 p-3 text-xl font-bold">
                         <span className="break-words min-w-0 text-left">{scores[i] === best ? "🥇 " : ""}{teams[i]}</span>
@@ -45,14 +45,14 @@ export default function PartyResult({ gameId, teams, scores, fewestWins, unit, s
                 ))}
             </ol>
             {saved ? (
-                <p className="text-xl font-bold text-secondary">Sparat i topplistan ✓</p>
+                <p className="text-xl font-bold text-accent">Sparat i topplistan ✓</p>
             ) : (
                 <button onClick={save} disabled={status === "saving"} className="btn-primary w-full text-2xl py-5">
                     {status === "saving" ? "Sparar..." : "Spara i topplistan"}
                 </button>
             )}
             {status === "error" && (
-                <p role="alert" className="text-primary font-bold">Det gick inte att spara. Kolla nätet och försök igen.</p>
+                <p role="alert" className="text-accent font-bold">Det gick inte att spara. Kolla nätet och försök igen.</p>
             )}
             <div className="flex justify-center gap-6">
                 <button
