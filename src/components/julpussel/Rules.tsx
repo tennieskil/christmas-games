@@ -61,6 +61,8 @@ function SladfardRules() {
             <p>Hjälp Tomten att hämta alla <b>🎁 paket</b> och sedan köra till <b>🏠 stugan</b>. Ni ska klara tre turer.</p>
             <p><b>Huvudmobilen</b> styr släden men ser bara snö. <b>Medhjälparmobilen</b> har kartan med paket, stuga och hinder, men ser inte var släden är.</p>
             <p>Lotsa varandra! Säg till exempel ”två steg upp, sedan höger” eller ”stopp, det är en gran på B3”.</p>
+            <p><b>Tur 1 är på snö:</b> varje tryck är ett steg. Akta er för allt som står i vägen.</p>
+            <p><b>Tur 2 och 3 är på blankis:</b> släden glider tills en gran eller kanten stoppar den. Bara vakarna är farliga. Paket hämtas i farten, men släden måste <b>stanna</b> vid stugan.</p>
             <p>Kör ni på ett hinder börjar turen om från start, och ni får vänta 5 sekunder. Paketen kan ni hämta i vilken ordning ni vill.</p>
         </>
     );
