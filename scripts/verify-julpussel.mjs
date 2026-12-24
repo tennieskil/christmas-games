@@ -1,14 +1,43 @@
-// Proves by brute force that each Julpussel game has exactly one solution, that it can be
-// solved without guessing, and that neither phone's half is enough.
+// Proves that every tour in Tomtens slädfärd can be driven, and by brute force that the other
+// Julpussel games (and the retired Paketjakten) have exactly one solution, can be solved
+// without guessing, and need both phones.
 // Run: node scripts/verify-julpussel.mjs   (prints no solutions)
 import assert from "node:assert/strict";
 import {
     getHalf, julpusselGames, KOD_DIGITS, kodFeedback, kodGuesses, kodSolution,
     klappClues, klappSolution, PAKET_WIDTH, paketNeighbours, paketNumbers, paketPresents,
 } from "../src/data/julpussel.ts";
+import { findCells, obstacles, tours } from "../src/data/sladfard.ts";
 import { gameResults, overallStandings } from "../src/lib/standings.ts";
 
 const range = (n) => [...Array(n).keys()];
+
+// --- Tomtens slädfärd: shortest drive that picks up every present and ends at home ---
+
+tours.forEach((tour, i) => {
+    assert.ok(tour.rows.every((r) => r.length === tour.rows.length && /^[SPH.TOR]+$/.test(r)));
+    assert.equal(findCells(tour, "S").length, 1);
+    assert.equal(findCells(tour, "H").length, 1);
+    const presents = findCells(tour, "P").map(String);
+    let edge = [{ pos: findCells(tour, "S")[0], taken: 0 }];
+    const seen = new Set();
+    let steps = 0;
+    const isHome = (s) => tour.rows[s.pos[0]][s.pos[1]] === "H" && s.taken === 2 ** presents.length - 1;
+    while (edge.length && !edge.some(isHome)) {
+        steps++;
+        edge = edge.flatMap(({ pos: [r, c], taken }) => [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].flatMap((pos) => {
+            const cell = tour.rows[pos[0]]?.[pos[1]];
+            if (!cell || obstacles[cell]) return [];
+            const next = { pos, taken: cell === "P" ? taken | (1 << presents.indexOf(String(pos))) : taken };
+            const key = JSON.stringify(next);
+            if (seen.has(key)) return [];
+            seen.add(key);
+            return [next];
+        }));
+    }
+    assert.ok(edge.length, `Tour ${i + 1} cannot be completed`);
+    console.log(`Tomtens slädfärd, tour ${i + 1}: ${presents.length} presents, at least ${steps} steps`);
+});
 
 // --- Every possible answer to each game, and the ones that fit a set of clues ---
 
@@ -42,13 +71,12 @@ const answers = orders.flatMap((present) => orders.map((order) => ({ present, or
 const solveKlapp = (clues) => answers.filter((a) => clues.every((c) => c.holds(a)));
 
 const puzzles = [
-    { items: paketNumbers, solve: solvePaket, solution: paketPresents },
-    { items: kodGuesses, solve: solveKod, solution: kodSolution },
-    { items: klappClues, solve: solveKlapp, solution: klappSolution },
+    { title: "Paketjakten", items: paketNumbers, solve: solvePaket, solution: paketPresents },
+    { title: "Tomtens kodlås", items: kodGuesses, solve: solveKod, solution: kodSolution },
+    { title: "Vem fick vilken klapp?", items: klappClues, solve: solveKlapp, solution: klappSolution },
 ];
 
-puzzles.forEach(({ items, solve, solution }, i) => {
-    const { title } = julpusselGames[i];
+puzzles.forEach(({ title, items, solve, solution }) => {
     assert.deepEqual(solve(items), [solution], `${title}: not exactly one solution`);
     const main = getHalf(items, "main");
     const second = getHalf(items, "second");
@@ -110,7 +138,7 @@ assert.ok(
     ]), 15),
     "Klappar needs guessing"
 );
-console.log("All three can be solved without guessing");
+console.log("The logic puzzles can be solved without guessing");
 
 assert.equal(new Set(julpusselGames.map((g) => g.startCode)).size, julpusselGames.length);
 

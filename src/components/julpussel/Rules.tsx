@@ -3,7 +3,8 @@ import { FeedbackSymbols } from "./Kodlas";
 
 const tile = "w-11 h-11 rounded-lg flex items-center justify-center text-xl font-bold";
 
-function PaketRules() {
+/** Paketjakten is no longer in the sequence, but its code is kept. */
+export function PaketRules() {
     return (
         <>
             <p>Det ligger <b>{paketPresents.length} paket</b> gömda under snön. Hitta alla!</p>
@@ -54,10 +55,21 @@ function KlappRules() {
     );
 }
 
+function SladfardRules() {
+    return (
+        <>
+            <p>Hjälp Tomten att hämta alla <b>🎁 paket</b> och sedan köra till <b>🏠 stugan</b>. Ni ska klara tre turer.</p>
+            <p><b>Huvudmobilen</b> styr släden men ser bara snö. <b>Medhjälparmobilen</b> har kartan med paket, stuga och hinder, men ser inte var släden är.</p>
+            <p>Lotsa varandra! Säg till exempel ”två steg upp, sedan höger” eller ”stopp, det är en gran på B3”.</p>
+            <p>Kör ni på ett hinder börjar turen om från start, och ni får vänta 5 sekunder. Paketen kan ni hämta i vilken ordning ni vill.</p>
+        </>
+    );
+}
+
 export default function Rules({ gameId }: { gameId: number }) {
     return (
         <div className="space-y-3 text-left">
-            {gameId === 1 ? <PaketRules /> : gameId === 2 ? <KodRules /> : <KlappRules />}
+            {gameId === 1 ? <SladfardRules /> : gameId === 2 ? <KodRules /> : <KlappRules />}
         </div>
     );
 }
