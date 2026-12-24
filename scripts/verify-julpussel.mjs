@@ -7,36 +7,48 @@ import {
     getHalf, julpusselGames, KOD_DIGITS, kodFeedback, kodGuesses, kodSolution,
     klappClues, klappSolution, PAKET_WIDTH, paketNeighbours, paketNumbers, paketPresents,
 } from "../src/data/julpussel.ts";
-import { findCells, obstacles, tours } from "../src/data/sladfard.ts";
+import { findCells, move, tours } from "../src/data/sladfard.ts";
 import { gameResults, overallStandings } from "../src/lib/standings.ts";
 
 const range = (n) => [...Array(n).keys()];
 
-// --- Tomtens slädfärd: shortest drive that picks up every present and ends at home ---
+// --- Tomtens slädfärd: every tour can be driven, and no position is a dead end ---
 
 tours.forEach((tour, i) => {
     assert.ok(tour.rows.every((r) => r.length === tour.rows.length && /^[SPH.TOR]+$/.test(r)));
     assert.equal(findCells(tour, "S").length, 1);
     assert.equal(findCells(tour, "H").length, 1);
-    const presents = findCells(tour, "P").map(String);
-    let edge = [{ pos: findCells(tour, "S")[0], taken: 0 }];
-    const seen = new Set();
-    let steps = 0;
-    const isHome = (s) => tour.rows[s.pos[0]][s.pos[1]] === "H" && s.taken === 2 ** presents.length - 1;
-    while (edge.length && !edge.some(isHome)) {
-        steps++;
-        edge = edge.flatMap(({ pos: [r, c], taken }) => [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].flatMap((pos) => {
-            const cell = tour.rows[pos[0]]?.[pos[1]];
-            if (!cell || obstacles[cell]) return [];
-            const next = { pos, taken: cell === "P" ? taken | (1 << presents.indexOf(String(pos))) : taken };
-            const key = JSON.stringify(next);
-            if (seen.has(key)) return [];
-            seen.add(key);
-            return [next];
-        }));
+    const presentCount = findCells(tour, "P").length;
+    const [row, col] = findCells(tour, "S")[0];
+    const seen = [{ row, col, taken: [], presses: 0 }];
+    const keyOf = (s) => `${s.row},${s.col},${s.taken}`;
+    const index = new Map([[keyOf(seen[0]), 0]]);
+    const cameFrom = [[]];
+    const goals = [];
+    for (let at = 0; at < seen.length; at++) {
+        const s = seen[at];
+        if (tour.rows[s.row][s.col] === "H" && s.taken.length === presentCount) {
+            goals.push(at);
+            continue;
+        }
+        for (const [dRow, dCol] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+            const m = move(tour, s.row, s.col, dRow, dCol);
+            if (m.crash) continue;
+            const next = { row: m.row, col: m.col, taken: [...new Set([...s.taken, ...m.presents])].sort(), presses: s.presses + 1 };
+            const key = keyOf(next);
+            if (!index.has(key)) {
+                index.set(key, seen.length);
+                seen.push(next);
+                cameFrom.push([]);
+            }
+            cameFrom[index.get(key)].push(at);
+        }
     }
-    assert.ok(edge.length, `Tour ${i + 1} cannot be completed`);
-    console.log(`Tomtens slädfärd, tour ${i + 1}: ${presents.length} presents, at least ${steps} steps`);
+    assert.ok(goals.length, `Tour ${i + 1} cannot be completed`);
+    const canFinish = new Set(goals);
+    for (const at of canFinish) cameFrom[at].forEach((from) => canFinish.add(from));
+    assert.equal(canFinish.size, seen.length, `Tour ${i + 1} has a dead end`);
+    console.log(`Tomtens slädfärd, tour ${i + 1}: ${presentCount} presents, at least ${seen[goals[0]].presses} presses, no dead ends`);
 });
 
 // --- Every possible answer to each game, and the ones that fit a set of clues ---

@@ -1,6 +1,6 @@
 "use client";
 
-import { cellName, findCells, obstacles, Tour, tours } from "@/data/sladfard";
+import { cellName, findCells, move, obstacles, Tour, tours } from "@/data/sladfard";
 import { useStoredState } from "@/hooks/useStoredState";
 import { CheckProps } from "./CheckButton";
 
@@ -52,34 +52,29 @@ const startOf = (tour: number, message: string): SledState => {
 };
 
 export default function Sladfard({ lockLeft, onAnswer }: CheckProps) {
-    const [sled, setSled] = useStoredState<SledState>("board_sladfard", startOf(0, "Fråga andra mobilen vart ni ska!"));
+    const [sled, setSled] = useStoredState<SledState>("board_sladfard_is", startOf(0, "Fråga andra mobilen vart ni ska!"));
     const tour = tours[sled.tour];
     const presentCount = findCells(tour, "P").length;
 
     const drive = (d: { row: number; col: number }) => {
-        const row = sled.row + d.row;
-        const col = sled.col + (tour.isDizzy ? -d.col : d.col);
-        const cell = tour.rows[row]?.[col];
-        const name = cellName(row, col);
-        if (!cell) {
-            setSled({ ...sled, message: "Där tar kartan slut." });
-            return;
-        }
-        if (obstacles[cell]) {
-            setSled(startOf(sled.tour, `Krasch! Ni körde ${obstacles[cell].crash} på ${name}. Börja om turen.`));
+        const { row, col, presents, crash } = move(tour, sled.row, sled.col, d.row, d.col);
+        if (crash) {
+            setSled(startOf(sled.tour, `Krasch! Ni körde ${crash.text} på ${crash.cell}. Börja om turen.`));
             onAnswer(false);
             return;
         }
-        const isNewPresent = cell === "P" && !sled.taken.includes(name);
-        const taken = isNewPresent ? [...sled.taken, name] : sled.taken;
-        if (cell === "H" && taken.length === presentCount) {
+        const found = presents.filter((name) => !sled.taken.includes(name));
+        const taken = [...sled.taken, ...found];
+        const isHome = tour.rows[row][col] === "H";
+        if (isHome && taken.length === presentCount) {
             if (sled.tour === tours.length - 1) onAnswer(true);
-            else setSled(startOf(sled.tour + 1, `Framme! Nu börjar tur ${sled.tour + 2}. Byt karta på andra mobilen.`));
+            else setSled(startOf(sled.tour + 1, `Framme! Nu börjar tur ${sled.tour + 2}, på blankis. Byt karta på andra mobilen.`));
             return;
         }
-        const message = isNewPresent
-            ? "Ni hittade ett paket!"
-            : cell === "H" ? "Ni hittade stugan, men saknar paket." : "";
+        const message = row === sled.row && col === sled.col
+            ? "Det tar stopp åt det hållet."
+            : isHome ? "Ni hittade stugan, men saknar paket."
+            : found.length > 0 ? "Ni hittade paket!" : "";
         setSled({ ...sled, row, col, taken, message });
     };
 
@@ -127,9 +122,9 @@ export function SladfardMap() {
                     </button>
                 ))}
             </div>
-            {tour.isDizzy && (
+            {tour.isIce && (
                 <p className="bg-accent text-ink rounded-lg p-3 font-bold">
-                    Oj, Rudolf har druckit glögg! Nu svänger han åt fel håll. Trycker föraren på höger åker släden åt vänster, och tvärtom. Säg det till föraren!
+                    Blankis! Släden glider tills en gran eller kanten stoppar den. Paket hämtas i farten, men släden måste stanna vid stugan.
                 </p>
             )}
             <SnowGrid tour={tour} content={(row, col) => {
@@ -137,7 +132,9 @@ export function SladfardMap() {
                 return symbols[cell] ?? obstacles[cell]?.emoji ?? "";
             }} />
             <p className="text-center">🚩 start · 🎁 paket · 🏠 stugan</p>
-            <p className="text-center">Akta er för 🌲 granar, 🕳️ vakar och 🦌 sovande renar!</p>
+            <p className="text-center">
+                {tour.isIce ? "🌲 stoppar släden. Akta er för 🕳️ vakar!" : "Akta er för 🌲 granar, 🕳️ vakar och 🦌 sovande renar!"}
+            </p>
         </div>
     );
 }
