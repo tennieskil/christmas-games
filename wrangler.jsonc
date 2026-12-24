@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "christmas-games",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Lets the worker call itself (OpenNext convention).
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "christmas-games"
+    }
+  ],
+  "workers_dev": false,
+  // Custom domain: Cloudflare creates the DNS record and certificate.
+  "routes": [{ "pattern": "jul.jarlskog.com", "custom_domain": true }]
+}
