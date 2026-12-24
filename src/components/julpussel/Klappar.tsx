@@ -29,97 +29,92 @@ export function KlappHalf({ phone }: { phone: Phone }) {
     );
 }
 
-const people = klappPeople.map((name) => ({ emoji: "", name }));
-const places = ["1:a", "2:a", "3:a", "4:a", "5:a"].map((name) => ({ emoji: "", name }));
-const tables = [
-    { title: "Vem fick vad?", rows: people, cols: klappPresents },
-    { title: "Vem öppnade när?", rows: people, cols: places },
-    { title: "Klapp och ordning", rows: klappPresents, cols: places },
-];
-const FIVE = [0, 1, 2, 3, 4];
+const places = ["1:a", "2:a", "3:a", "4:a", "5:a"];
 
-interface KlappState {
-    tab: number;
-    /** "table-row-col" */
-    marks: Record<string, "x" | "v">;
+/** The table teams copy on paper before they start. */
+export function PaperTable() {
+    return (
+        <div className="space-y-2">
+            <table className="w-full table-fixed border-collapse bg-white text-gray-900 text-center font-bold">
+                <tbody>
+                    <tr>
+                        <td className="border-2 border-gray-900 h-9" />
+                        {places.map((place) => <th key={place} className="border-2 border-gray-900">{place}</th>)}
+                    </tr>
+                    {["Vem", "Klapp"].map((label) => (
+                        <tr key={label}>
+                            <th className="border-2 border-gray-900 h-14">{label}</th>
+                            {places.map((place) => <td key={place} className="border-2 border-gray-900" />)}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <p><b>Vem:</b> {klappPeople.join(", ")}</p>
+            <p><b>Klapp:</b> {klappPresents.map((p) => p.name).join(", ")}</p>
+        </div>
+    );
 }
 
+interface KlappState {
+    /** Index of the person and present chosen for each place */
+    who: (number | null)[];
+    present: (number | null)[];
+}
+
+const columns = [
+    { key: "who", title: "Vem", options: klappPeople },
+    { key: "present", title: "Klapp", options: klappPresents.map((p) => `${p.emoji} ${p.name}`) },
+] as const;
+
 export default function Klappar(check: CheckProps) {
-    const [state, setState] = useStoredState<KlappState>("board_3", { tab: 0, marks: {} });
-    const { tab, marks } = state;
-    const table = tables[tab];
+    const empty = places.map(() => null);
+    const [state, setState] = useStoredState<KlappState>("board_klappar", { who: empty, present: empty });
 
-    const isTicked = (t: number, row: number, col: number) => marks[`${t}-${row}-${col}`] === "v";
-    const isRuledOut = (row: number, col: number) =>
-        FIVE.some((i) => (i !== row && isTicked(tab, i, col)) || (i !== col && isTicked(tab, row, i)));
-    const tickedCols = (t: number) => FIVE.map((row) => FIVE.findIndex((col) => isTicked(t, row, col)));
-
-    const tap = (row: number, col: number) => {
-        const key = `${tab}-${row}-${col}`;
-        const next = { ...marks };
-        if (!marks[key]) next[key] = "x";
-        else if (marks[key] === "x") next[key] = "v";
-        else delete next[key];
-        setState({ ...state, marks: next });
-    };
+    // Everyone and everything is used once, so choosing something again moves it
+    const choose = (key: keyof KlappState, place: number, value: number | null) =>
+        setState({ ...state, [key]: state[key].map((v, i) => (i === place ? value : v === value ? null : v)) });
 
     return (
-        <div className="space-y-4">
-            {/* Stays in view while the clues scroll, unless the screen is too low */}
-            <div className="[@media(min-height:600px)]:sticky top-2 z-10 bg-snow text-gray-900 rounded-2xl p-2 shadow-lg touch-manipulation select-none">
-                <div className="grid grid-cols-3 gap-1 mb-2">
-                    {tables.map((t, i) => (
-                        <button
-                            key={t.title}
-                            onClick={() => setState({ ...state, tab: i })}
-                            aria-pressed={i === tab}
-                            className={`rounded-lg px-1 py-2 text-sm font-bold leading-tight ${i === tab ? "bg-secondary text-white" : "bg-white"}`}
-                        >
-                            {t.title}
-                        </button>
-                    ))}
-                </div>
-                <div className="grid gap-1" style={{ gridTemplateColumns: "5.25rem repeat(5, minmax(0, 1fr))" }}>
-                    <span />
-                    {table.cols.map((c) => (
-                        <span key={c.name} className="text-center text-xs font-bold leading-tight self-end">
-                            {c.emoji && <span className="block text-xl">{c.emoji}</span>}{c.name}
-                        </span>
-                    ))}
-                    {table.rows.map((r, row) => [
-                        <span key={r.name} className="flex items-center text-sm font-bold">{r.emoji} {r.name}</span>,
-                        ...table.cols.map((c, col) => {
-                            const ruledOut = isRuledOut(row, col);
-                            const mark = ruledOut ? "x" : marks[`${tab}-${row}-${col}`];
-                            return (
-                                <button
-                                    key={`${r.name}-${c.name}`}
-                                    onClick={() => tap(row, col)}
-                                    disabled={ruledOut}
-                                    aria-label={`${r.name}, ${c.name}: ${mark === "v" ? "ja" : mark === "x" ? "nej" : "tom"}`}
-                                    className={`h-11 rounded-lg text-xl font-black border border-gray-300 ${mark === "v"
-                                        ? "bg-green-700 text-white"
-                                        : ruledOut ? "bg-gray-100 text-gray-300" : "bg-white text-primary"}`}
-                                >
-                                    {mark === "v" ? "✓" : mark === "x" ? "✕" : ""}
-                                </button>
-                            );
-                        }),
-                    ])}
-                </div>
-            </div>
-
+        <div className="space-y-6">
             <section>
                 <h2 className="font-sans font-bold mb-2">Ledtrådar (andra mobilen har fler)</h2>
                 <KlappHalf phone="main" />
             </section>
 
+            <section>
+                <h2 className="font-sans font-bold">Lagets svar</h2>
+                <p className="text-sm mb-2">Lös pusslet på papper först. Fyll sedan i svaret här.</p>
+                <div className="grid gap-2 items-center" style={{ gridTemplateColumns: "2.25rem repeat(2, minmax(0, 1fr))" }}>
+                    <span />
+                    {columns.map((c) => <span key={c.key} className="font-bold">{c.title}</span>)}
+                    {places.map((place, i) => [
+                        <span key={place} className="font-bold">{place}</span>,
+                        ...columns.map((c) => (
+                            <select
+                                key={`${place}-${c.key}`}
+                                aria-label={`${c.title}, ${place}`}
+                                value={state[c.key][i] ?? ""}
+                                onChange={(e) => choose(c.key, i, e.target.value === "" ? null : Number(e.target.value))}
+                                className="h-12 w-full rounded-lg border-2 border-primary/50 bg-white text-gray-900 px-2 text-base"
+                            >
+                                <option value="">Välj</option>
+                                {c.options.map((option, value) => <option key={option} value={value}>{option}</option>)}
+                            </select>
+                        )),
+                    ])}
+                </div>
+            </section>
+
             <CheckButton
                 {...check}
-                ready={![...tickedCols(0), ...tickedCols(1)].includes(-1)}
-                hint="Sätt fem bockar i ”Vem fick vad?” och fem i ”Vem öppnade när?” först. Den tredje tabellen är bara till hjälp."
+                ready={![...state.who, ...state.present].includes(null)}
+                hint="Fyll i alla tio rutorna först."
                 isCorrect={() =>
-                    FIVE.every((p) => isTicked(0, p, klappSolution.present[p]) && isTicked(1, p, klappSolution.order[p]))
+                    state.who.every((person, place) =>
+                        person !== null
+                        && klappSolution.order[person] === place
+                        && klappSolution.present[person] === state.present[place]
+                    )
                 }
             />
         </div>
