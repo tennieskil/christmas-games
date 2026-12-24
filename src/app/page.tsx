@@ -64,17 +64,6 @@ export default function Home() {
           <path d="M46 25c0-14 16-16 24-8" fill="none" stroke="currentColor" strokeWidth="4" />
           <path d="m72 4 3 8 8-2-5 7 6 6-9-1-3 8-3-8-8 1 5-6-5-7 8 2Z" fill="#e8590c" />
         </Stuga>
-        <Stuga
-          paint="blue"
-          title="Pannband"
-          description="Håll mobilen mot pannan och låt laget gissa ordet!"
-          doors={[{ href: "/forehead", label: "Starta Pannband" }]}
-        >
-          <path d="M22 80q4-22 28-22t28 22Z" fill="currentColor" />
-          <circle cx="50" cy="42" r="20" fill="currentColor" />
-          <rect x="29" y="14" width="42" height="22" rx="4" fill="#c92a1c" stroke="#fcf4e1" strokeWidth="2.5" />
-          <path d="M37 25h10M53 25h10" stroke="#fcf4e1" strokeWidth="4" />
-        </Stuga>
       </section>
 
       {/* Snowy ground: the cottages and the procession stand on its crest */}
