@@ -52,7 +52,7 @@ function KlappRules() {
             <PaperTable />
             <p className="text-sm">Exempel: om Julbocken öppnade först och fick en boll skriver ni Julbocken och Boll under 1:a.</p>
             <p>När ni har löst pusslet på papper fyller ni i svaret på huvudmobilen.</p>
-            <p><b>Precis före</b> betyder direkt före, utan någon emellan. <b>Någon gång före</b> kan vara långt före.</p>
+            <p><b>Precis före</b> och <b>precis efter</b> betyder direkt intill, utan någon emellan. <b>Någon gång före</b> eller <b>efter</b> kan vara långt ifrån.</p>
             <p>Era två mobiler visar olika ledtrådar. Läs upp dem för varandra!</p>
         </>
     );

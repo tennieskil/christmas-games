@@ -86,19 +86,19 @@ export interface KlappAnswer {
     present: number[];
     order: number[];
 }
-export const klappSolution: KlappAnswer = { present: [2, 3, 4, 1, 0], order: [1, 3, 2, 4, 0] };
+export const klappSolution: KlappAnswer = { present: [3, 1, 0, 2, 4], order: [2, 0, 3, 1, 4] };
 
-const [TOMTEN, LUCIA, RUDOLF, , SNOGUBBEN] = [0, 1, 2, 3, 4];
+const [TOMTEN, LUCIA, RUDOLF, GRINCHEN, SNOGUBBEN] = [0, 1, 2, 3, 4];
 const [VANTAR, BOK, NALLE, SPEL, CHOKLAD] = [0, 1, 2, 3, 4];
 const orderOf = (a: KlappAnswer, present: number) => a.order[a.present.indexOf(present)];
 
 export const klappClues: { text: string; holds: (a: KlappAnswer) => boolean }[] = [
-    { text: "Chokladen öppnades någon gång före boken.", holds: (a) => orderOf(a, CHOKLAD) < orderOf(a, BOK) },
-    { text: "Nallen öppnades någon gång före Rudolfs paket.", holds: (a) => orderOf(a, NALLE) < a.order[RUDOLF] },
-    { text: "Snögubben fick antingen vantarna eller nallen.", holds: (a) => [VANTAR, NALLE].includes(a.present[SNOGUBBEN]) },
-    { text: "Chokladen öppnades precis före spelet.", holds: (a) => orderOf(a, CHOKLAD) + 1 === orderOf(a, SPEL) },
-    { text: "Lucia fick varken boken eller chokladen.", holds: (a) => ![BOK, CHOKLAD].includes(a.present[LUCIA]) },
-    { text: "Tomten öppnade sitt paket som nummer 2.", holds: (a) => a.order[TOMTEN] === 1 },
-    { text: "Rudolf fick varken boken eller nallen.", holds: (a) => ![BOK, NALLE].includes(a.present[RUDOLF]) },
-    { text: "Nallen öppnades varken först eller sist.", holds: (a) => ![0, 4].includes(orderOf(a, NALLE)) },
+    { text: "Spelet öppnades någon gång före vantarna.", holds: (a) => orderOf(a, SPEL) < orderOf(a, VANTAR) },
+    { text: "Chokladen öppnades precis efter Rudolfs paket.", holds: (a) => orderOf(a, CHOKLAD) === a.order[RUDOLF] + 1 },
+    { text: "Tomten öppnade sitt paket som nummer 3.", holds: (a) => a.order[TOMTEN] === 2 },
+    { text: "Boken öppnades någon gång före spelet.", holds: (a) => orderOf(a, BOK) < orderOf(a, SPEL) },
+    { text: "Grinchen fick varken boken eller chokladen.", holds: (a) => ![BOK, CHOKLAD].includes(a.present[GRINCHEN]) },
+    { text: "Nallen öppnades precis före Tomtens paket.", holds: (a) => orderOf(a, NALLE) === a.order[TOMTEN] - 1 },
+    { text: "Rudolfs paket öppnades någon gång efter nallen.", holds: (a) => a.order[RUDOLF] > orderOf(a, NALLE) },
+    { text: "Snögubben öppnade sitt paket någon gång efter Lucia.", holds: (a) => a.order[SNOGUBBEN] > a.order[LUCIA] },
 ];
