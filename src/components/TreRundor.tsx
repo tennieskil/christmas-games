@@ -51,14 +51,14 @@ export default function TreRundor() {
                         <p className="break-words">{game.teams[game.team]}</p>
                         <p className="opacity-70">{round.icon} {round.title}</p>
                     </div>
-                    <p className="text-6xl font-black font-mono text-primary">{Math.max(0, Math.ceil((endsAt - now) / 1000))}</p>
+                    <p className="text-6xl font-black font-mono text-accent">{Math.max(0, Math.ceil((endsAt - now) / 1000))}</p>
                 </div>
-                <h1 className="flex-1 flex items-center justify-center text-center text-5xl md:text-8xl font-black break-words hyphens-auto" lang="sv">
+                <h1 className="font-sans flex-1 flex items-center justify-center text-center text-5xl md:text-8xl font-black break-words hyphens-auto" lang="sv">
                     {game.pool[0]}
                 </h1>
                 <div className="grid grid-cols-3 gap-4 pb-4">
-                    <button onClick={() => setGame(skipWord)} className="glass-card py-8 text-lg font-bold">Hoppa över</button>
-                    <button onClick={() => setGame(markCorrect)} className="col-span-2 rounded-3xl bg-secondary text-white py-8 text-4xl font-black active:scale-95 transition-transform">
+                    <button onClick={() => setGame(skipWord)} className="kort py-8 text-lg font-bold">Hoppa över</button>
+                    <button onClick={() => setGame(markCorrect)} className="col-span-2 btn-secondary py-8 text-4xl">
                         Rätt!
                     </button>
                 </div>
@@ -69,10 +69,10 @@ export default function TreRundor() {
     return (
         <div className="min-h-[90dvh] flex flex-col items-center justify-center p-4">
             {phase === "setup" && (
-                <div className="text-center max-w-md w-full space-y-6">
-                    <h1 className="text-6xl font-black text-primary">Tre rundor</h1>
+                <div className="text-center max-w-md w-full space-y-8">
+                    <h1 className="text-6xl md:text-7xl font-bold">Tre rundor</h1>
                     <p className="text-xl">Samma {WORD_COUNT} ord i tre rundor. Det blir svårare att förklara, men ni minns fler och fler ord!</p>
-                    <ol className="glass-card p-6 space-y-4 text-left">
+                    <ol className="julkort mt-10 p-6 space-y-4 text-left">
                         {rounds.map((r) => (
                             <li key={r.title} className="flex items-center gap-4">
                                 <span className="text-4xl">{r.icon}</span>
@@ -87,11 +87,11 @@ export default function TreRundor() {
             )}
 
             {phase === "ready" && (
-                <div className="text-center max-w-md w-full space-y-6">
-                    <div className="glass-card p-6">
+                <div className="text-center max-w-md w-full space-y-8">
+                    <div className="kort p-6">
                         <p className="font-bold opacity-70">Runda {game.round + 1} av 3</p>
                         <p className="text-6xl my-2">{round.icon}</p>
-                        <h1 className="text-4xl font-black text-primary">{round.title}</h1>
+                        <h1 className="text-5xl font-bold text-primary">{round.title}</h1>
                         <p className="mt-2">{round.text}</p>
                         <p className="mt-2 text-sm opacity-70">{game.pool.length} ord kvar i rundan</p>
                     </div>
@@ -111,18 +111,18 @@ export default function TreRundor() {
             )}
 
             {phase === "review" && (
-                <div className="text-center max-w-md w-full space-y-6">
-                    <h1 className="text-4xl font-black text-primary">{game.pool.length === 0 ? "Alla ord är klara!" : "Tiden är ute!"}</h1>
+                <div className="text-center max-w-md w-full space-y-8">
+                    <h1 className="text-5xl font-bold">{game.pool.length === 0 ? "Alla ord är klara!" : "Tiden är ute!"}</h1>
                     {game.guessed.length > 0 ? (
                         <>
                             <p>Blev något fel? Tryck på ordet för att ta bort det.</p>
-                            <ul className="space-y-2">
+                            <ul className="space-y-5">
                                 {game.guessed.map((word) => (
                                     <li key={word}>
                                         <button
                                             aria-pressed={!rejected.includes(word)}
                                             onClick={() => toggle(word)}
-                                            className={`glass-card w-full p-3 text-xl font-bold ${rejected.includes(word) ? "line-through opacity-50" : ""}`}
+                                            className={`kort w-full p-3 text-xl font-bold ${rejected.includes(word) ? "line-through opacity-50" : ""}`}
                                         >
                                             {rejected.includes(word) ? "✗" : "✓"} {word}
                                         </button>

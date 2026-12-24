@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { foreheadWords } from "@/data/forehead-words";
+import DalaHorse from "@/components/DalaHorse";
 
 type Word = {
     id?: string;
@@ -81,7 +82,7 @@ export default function ForeheadGame() {
         }
 
         // Visual feedback
-        setBgColor("bg-primary/20");
+        setBgColor("bg-primary");
         setTimeout(() => setBgColor("bg-background"), 200);
 
         if (currentWordIndex < words.length - 1) {
@@ -106,12 +107,12 @@ export default function ForeheadGame() {
 
     return (
         <div
-            className={`min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-200 ${bgColor}`}
+            className={`min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-200 ${gameState === "playing" ? `fixed inset-0 z-10 ${bgColor}` : ""}`}
             onClick={gameState === "playing" ? nextWord : undefined}
         >
             {gameState === "loading" && (
                 <div className="animate-pulse flex flex-col items-center gap-4">
-                    <div className="text-4xl animate-spin">🔄</div>
+                    <DalaHorse className="size-20 animate-bounce" />
                     <p className="text-xl font-bold">Laddar ord...</p>
                 </div>
             )}
@@ -119,38 +120,38 @@ export default function ForeheadGame() {
             {gameState === "lobby" && (
                 <div className="text-center max-w-md space-y-8 animate-in fade-in zoom-in duration-500">
                     <div className="space-y-4">
-                        <h1 className="text-6xl font-black text-primary mb-2">Pannband</h1>
-                        <p className="text-xl text-muted-foreground">
+                        <h1 className="text-7xl md:text-8xl font-bold mb-2">Pannband</h1>
+                        <p className="text-xl">
                             Håll mobilen mot pannan. Dina lagkamrater förklarar ordet som visas!
                         </p>
                     </div>
 
-                    <div className="p-6 glass-card rounded-2xl space-y-4">
+                    <div className="mt-12 p-6 julkort space-y-4">
                         <div className="flex items-center gap-4 text-left">
                             <span className="text-4xl">⏱️</span>
                             <div>
                                 <p className="font-bold">45 sekunder</p>
-                                <p className="text-sm text-muted-foreground">Försök klara så många som möjligt</p>
+                                <p className="text-sm text-ink/75">Försök klara så många som möjligt</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-4 text-left">
                             <span className="text-4xl">👆</span>
                             <div>
                                 <p className="font-bold">Tryck för nästa</p>
-                                <p className="text-sm text-muted-foreground">Tryck var som helst på skärmen för nytt ord</p>
+                                <p className="text-sm text-ink/75">Tryck var som helst på skärmen för nytt ord</p>
                             </div>
                         </div>
                     </div>
 
                     <button
                         onClick={(e) => { e.stopPropagation(); startGame(); }}
-                        className="w-full py-6 text-2xl font-bold btn-primary rounded-full shadow-xl hover:scale-105 transition-transform"
+                        className="w-full py-6 text-2xl font-bold btn-primary"
                     >
                         Starta Rundan
                     </button>
 
                     <div className="pt-8">
-                        <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                        <Link href="/" className="hover:text-accent transition-colors">
                             ← Tillbaka till menyn
                         </Link>
                     </div>
@@ -158,21 +159,21 @@ export default function ForeheadGame() {
             )}
 
             {gameState === "playing" && words.length > 0 && (
-                <div className="w-full h-screen flex flex-col items-center justify-center relative select-none">
+                <div className="w-full h-full flex-1 flex flex-col items-center justify-center relative select-none">
                     <div className="absolute top-10 right-10 flex flex-col items-center">
-                        <div className="text-6xl font-black font-mono text-primary/50">
+                        <div className="text-6xl font-black font-mono text-accent">
                             {timeLeft}
                         </div>
-                        <div className="text-sm font-bold uppercase tracking-widest text-primary/30">Sekunder</div>
+                        <div className="text-sm font-bold">Sekunder</div>
                     </div>
 
                     <div className="transform rotate-90 md:rotate-0 transition-all duration-300">
-                        <h1 className="text-[15vw] md:text-9xl font-black text-center leading-none tracking-tighter break-words max-w-[90vw]">
+                        <h1 className="font-sans text-[15vw] md:text-9xl font-black text-center leading-none tracking-tighter break-words max-w-[90vw]">
                             {words[currentWordIndex].word}
                         </h1>
                     </div>
 
-                    <div className="absolute bottom-10 animate-pulse text-muted-foreground">
+                    <div className="absolute bottom-10 animate-pulse">
                         Tryck för nästa
                     </div>
                 </div>
@@ -181,19 +182,19 @@ export default function ForeheadGame() {
             {gameState === "finished" && (
                 <div className="text-center space-y-8 animate-in zoom-in duration-300">
                     <div className="text-8xl mb-4">⏰</div>
-                    <h1 className="text-6xl font-black text-primary">Tiden är ute!</h1>
-                    <p className="text-2xl text-muted-foreground">Bra jobbat!</p>
+                    <h1 className="text-6xl md:text-8xl font-bold">Tiden är ute!</h1>
+                    <p className="text-2xl">Bra jobbat!</p>
 
                     <div className="flex flex-col gap-4 mt-8">
                         <button
                             onClick={(e) => { e.stopPropagation(); startGame(); }}
-                            className="px-12 py-6 text-2xl font-bold btn-primary rounded-full shadow-lg"
+                            className="px-12 py-6 text-2xl font-bold btn-primary"
                         >
                             Spela Igen
                         </button>
                         <Link
                             href="/"
-                            className="px-12 py-4 text-xl font-bold text-muted-foreground hover:text-primary transition-colors"
+                            className="px-12 py-4 text-xl font-bold hover:text-accent transition-colors"
                         >
                             Avsluta
                         </Link>
