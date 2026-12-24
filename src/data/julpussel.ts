@@ -72,7 +72,7 @@ export const kodGuesses = [
 ].map((digits) => ({ digits, ...kodFeedback(digits, kodSolution) }));
 
 // 3. Vem fick vilken klapp?
-export const klappPeople = ["Kotte", "Flinga", "Glimma", "Saffran", "Muskot"];
+export const klappPeople = ["Tomten", "Lucia", "Rudolf", "Grinchen", "Snögubben"];
 export const klappPresents = [
     { emoji: "🧤", name: "Vantar" },
     { emoji: "📖", name: "Bok" },
@@ -88,17 +88,17 @@ export interface KlappAnswer {
 }
 export const klappSolution: KlappAnswer = { present: [2, 3, 4, 1, 0], order: [1, 3, 2, 4, 0] };
 
-const [KOTTE, FLINGA, GLIMMA, , MUSKOT] = [0, 1, 2, 3, 4];
+const [TOMTEN, LUCIA, RUDOLF, , SNOGUBBEN] = [0, 1, 2, 3, 4];
 const [VANTAR, BOK, NALLE, SPEL, CHOKLAD] = [0, 1, 2, 3, 4];
 const orderOf = (a: KlappAnswer, present: number) => a.order[a.present.indexOf(present)];
 
 export const klappClues: { text: string; holds: (a: KlappAnswer) => boolean }[] = [
     { text: "Chokladen öppnades någon gång före boken.", holds: (a) => orderOf(a, CHOKLAD) < orderOf(a, BOK) },
-    { text: "Nallen öppnades någon gång före Glimmas paket.", holds: (a) => orderOf(a, NALLE) < a.order[GLIMMA] },
-    { text: "Muskot fick antingen vantarna eller nallen.", holds: (a) => [VANTAR, NALLE].includes(a.present[MUSKOT]) },
+    { text: "Nallen öppnades någon gång före Rudolfs paket.", holds: (a) => orderOf(a, NALLE) < a.order[RUDOLF] },
+    { text: "Snögubben fick antingen vantarna eller nallen.", holds: (a) => [VANTAR, NALLE].includes(a.present[SNOGUBBEN]) },
     { text: "Chokladen öppnades precis före spelet.", holds: (a) => orderOf(a, CHOKLAD) + 1 === orderOf(a, SPEL) },
-    { text: "Flinga fick varken boken eller chokladen.", holds: (a) => ![BOK, CHOKLAD].includes(a.present[FLINGA]) },
-    { text: "Kotte öppnade sitt paket som nummer 2.", holds: (a) => a.order[KOTTE] === 1 },
-    { text: "Glimma fick varken boken eller nallen.", holds: (a) => ![BOK, NALLE].includes(a.present[GLIMMA]) },
+    { text: "Lucia fick varken boken eller chokladen.", holds: (a) => ![BOK, CHOKLAD].includes(a.present[LUCIA]) },
+    { text: "Tomten öppnade sitt paket som nummer 2.", holds: (a) => a.order[TOMTEN] === 1 },
+    { text: "Rudolf fick varken boken eller nallen.", holds: (a) => ![BOK, NALLE].includes(a.present[RUDOLF]) },
     { text: "Nallen öppnades varken först eller sist.", holds: (a) => ![0, 4].includes(orderOf(a, NALLE)) },
 ];

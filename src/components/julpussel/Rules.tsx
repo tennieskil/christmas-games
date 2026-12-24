@@ -46,9 +46,9 @@ function KodRules() {
 function KlappRules() {
     return (
         <>
-            <p>Fem nissar fick <b>varsin klapp</b> och öppnade dem <b>en i taget</b>. Lista ut vem som fick vad, och i vilken ordning de öppnade.</p>
+            <p>Fem julfigurer fick <b>varsin klapp</b> och öppnade dem <b>en i taget</b>. Lista ut vem som fick vad, och i vilken ordning de öppnade.</p>
             <p>Tryck på en ruta i tabellen: en gång = ✕ (stämmer inte), två gånger = ✓ (stämmer), tre gånger = tom igen. En bock kryssar resten av raden och kolumnen åt er.</p>
-            <p className="text-sm">Exempel: om Snurre inte öppnade först sätter ni ett ✕ på Snurres rad under 1:a.</p>
+            <p className="text-sm">Exempel: om Julbocken inte öppnade först sätter ni ett ✕ på Julbockens rad under 1:a.</p>
             <p><b>Precis före</b> betyder direkt före, utan någon emellan. <b>Någon gång före</b> kan vara långt före.</p>
             <p>Era två mobiler visar olika ledtrådar. Läs upp dem för varandra!</p>
         </>
