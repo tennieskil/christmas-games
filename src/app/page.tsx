@@ -46,7 +46,7 @@ export default function Home() {
         <Stuga
           paint="yellow"
           title="Tre rundor"
-          description="Förklara, säg ett ord, mima. Samma ord i alla tre rundorna!"
+          description="Förklara, säg ett enda ord, spela charader. Samma ord i alla tre rundorna!"
           doors={[{ href: "/tre-rundor", label: "Starta Tre rundor" }]}
         >
           <path d="M26 14q24 9 48 0c4 34-6 52-24 56-18-4-28-22-24-56Z" fill="currentColor" />

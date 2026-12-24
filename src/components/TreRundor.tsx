@@ -11,9 +11,9 @@ import { TRE_RUNDOR_ID } from "@/lib/party";
 import { confirmTurn, initialState, markCorrect, newGame, skipWord, TURN_SECONDS, WORD_COUNT } from "@/lib/tre-rundor";
 
 const rounds = [
-    { icon: "🗣️", title: "Förklara fritt", text: "Säg vad du vill, men inte själva ordet eller delar av det." },
-    { icon: "☝️", title: "Bara ett ord", text: "Säg ett enda ord som ledtråd. Orden är samma som förut!" },
-    { icon: "🎭", title: "Mima", text: "Inga ord och inga ljud. Orden är fortfarande samma!" },
+    { icon: "🗣️", title: "Förklara fritt", text: "Säg vad du vill, men inte själva ordet eller delar av det.", example: "”Man bygger den i trädgården”" },
+    { icon: "☝️", title: "Bara ett ord", text: "Säg ett enda ord som ledtråd. Orden är samma som förut!", example: "”Morot!”" },
+    { icon: "🎭", title: "Charader", text: "Visa ordet med kroppen, utan ord och ljud. Fortfarande samma ord!", example: "Rulla stora bollar och sätt dit en näsa" },
 ];
 
 export default function TreRundor() {
@@ -71,12 +71,13 @@ export default function TreRundor() {
             {phase === "setup" && (
                 <div className="text-center max-w-md w-full space-y-8">
                     <h1 className="text-6xl md:text-7xl font-bold">Tre rundor</h1>
-                    <p className="text-xl">Samma {WORD_COUNT} ord i tre rundor. Det blir svårare att förklara, men ni minns fler och fler ord!</p>
+                    <p className="text-xl">Få ditt lag att gissa ordet på skärmen. När alla {WORD_COUNT} ord är gissade kommer samma ord tillbaka i nästa runda, men då är det svårare att ge ledtrådar. Lyssna noga, även när det andra laget spelar!</p>
                     <ol className="julkort mt-10 p-6 space-y-4 text-left">
+                        <li className="font-bold">Så kan ledtrådarna till Snögubbe vara i varje runda:</li>
                         {rounds.map((r) => (
                             <li key={r.title} className="flex items-center gap-4">
                                 <span className="text-4xl">{r.icon}</span>
-                                <div><p className="font-bold">{r.title}</p><p className="text-sm opacity-70">{r.text}</p></div>
+                                <div><p className="font-bold">{r.title}</p><p className="text-sm opacity-70">{r.text}</p><p className="text-sm italic">{r.example}</p></div>
                             </li>
                         ))}
                     </ol>
