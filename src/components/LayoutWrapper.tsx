@@ -9,7 +9,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     const isJulpusselPage = pathname.startsWith("/julpussel/");
     const isEmojiPage = pathname.startsWith("/emojis");
     const isForeheadPage = pathname.startsWith("/forehead");
-    const isHideHeader = isPuzzlePage || isJulpusselPage || isEmojiPage || isForeheadPage;
+    const isPartyPage = pathname.startsWith("/tre-rundor") || pathname.startsWith("/heta-klappen");
+    const isHideHeader = isPuzzlePage || isJulpusselPage || isEmojiPage || isForeheadPage || isPartyPage;
 
     return (
         <>
