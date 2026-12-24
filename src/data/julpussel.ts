@@ -66,7 +66,7 @@ export const kodGuesses = [
     [7, 6, 1, 5],
     [7, 4, 8, 3],
     [8, 2, 4, 3],
-    [1, 4, 7, 6],
+    [1, 4, 5, 6],
     [3, 4, 2, 6],
     [2, 5, 1, 6],
 ].map((digits) => ({ digits, ...kodFeedback(digits, kodSolution) }));
